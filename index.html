@@ -32,127 +32,65 @@ button:disabled,fieldset:disabled{opacity:.55;cursor:not-allowed}fieldset:disabl
 .fx-compare .line strong{text-align:right;overflow-wrap:anywhere}
 .fx-compare .muted{margin:8px 0 0}
 .fx-compare select{margin-bottom:4px}
+
+/* Simplified financial calculator */
+#admin{max-width:660px;margin:0 auto}.credit-calc{padding:24px;margin-top:0}.credit-calc h1{font-size:clamp(26px,5vw,36px);margin:8px 0 22px}.simple-currencies{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.simple-currencies>div{min-width:0}.simple-currencies label{margin-top:0;min-height:34px;display:flex;align-items:flex-end;line-height:1.3}.currency-input{position:relative}.currency-input span{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:11px;color:#b6a6d7;pointer-events:none}.currency-input input{padding-left:43px;font-size:clamp(16px,3.3vw,24px);font-weight:700;font-variant-numeric:tabular-nums;min-height:57px;min-width:0}.currency-input input::-webkit-inner-spin-button,.currency-input input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.currency-input input{appearance:textfield;-moz-appearance:textfield}.quote-actions{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px}.quote-actions a{color:#80e9ff;font-size:12px;text-decoration:none}.quote-actions button{width:auto;margin:0;padding:8px 10px;font-size:12px}.simple-invest,.simple-profit{border:1px solid var(--edge);border-radius:13px;background:#110f217a;padding:16px;margin:16px 0 22px}.simple-invest .number,.simple-profit .number{font-size:clamp(30px,7vw,43px);margin:4px 0 0;font-variant-numeric:tabular-nums}.simple-results{margin-top:14px}.simple-results .line strong{text-align:right;white-space:nowrap}.simple-profit{margin:16px 0 4px}.simple-profit .number.calc-negative{color:#ff9baf}.simple-results p{margin-bottom:0}#quoteStatus{font-size:12px;line-height:1.45;margin:8px 0 0;min-height:34px}@media(max-width:700px){.credit-calc{padding:16px}.simple-currencies{gap:8px}.currency-input span{left:8px}.currency-input input{padding-left:38px;padding-right:6px}.simple-currencies label{font-size:12px}}
 </style></head><body>
 <header><div class="brand">Sunset TV</div><nav aria-label="Áreas de Sunset TV"><button id="adminBtn" class="active" type="button">Administración</button><button id="clientBtn" type="button">Clientes</button></nav></header>
 <main>
-<section id="admin"><div class="hero brand-hero"><div><div class="eyebrow">Panel administrativo</div><h1>Gestiona Sunset TV.</h1><p>Consulta las ventas, el inventario y el rendimiento de Sunset TV en un solo lugar.</p></div><img class="brand-art" src="assets/sunset-preview.webp" alt="Sunset TV, atardecer y triángulo de luces neón" width="192" height="192" decoding="async"></div>
-<div class="grid"><div class="card"><div class="metric">Ingresos por ventas</div><div id="revenue" class="number">$0.00</div></div><div class="card"><div class="metric">Costo de créditos vendidos</div><div id="cost" class="number">$0.00</div></div><div class="card"><div class="metric">Ganancia bruta</div><div id="profit" class="number green">$0.00</div></div><div class="card"><div class="metric">Créditos disponibles</div><div id="stock" class="number">0</div></div></div>
-<div class="card credit-calc" id="creditCalc"><div class="eyebrow">Finanzas · Compras internacionales</div><h2>Calculadora de créditos</h2><p>Calcula el costo de cada lote y su ganancia potencial antes de registrarlo.</p><div class="calc-layout"><form id="calcForm" autocomplete="off"><div class="calc-fields"><div><label for="usdSent">Dólares enviados (USD)</label><input id="usdSent" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></div><div><label for="mxnTarget">Pesos mexicanos (MXN)</label><input id="mxnTarget" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></div><div style="grid-column:1/-1"><p class="fx-inline" id="inlineMxn" aria-live="polite">Escribe USD o MXN para convertir.</p><p class="muted" style="margin:4px 0">Puedes editar cualquiera de los dos importes. El último que escribas se mantiene fijo al cambiar la tasa o el proveedor.</p></div><div><label for="sendFee">Comisión adicional (USD)</label><input id="sendFee" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div><div><label for="fxRate">Tasa del mercado (MXN por 1 USD)</label><input id="fxRate" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="Consultando tasa…"></div><div><label for="mxnActual">Pesos reales del comprobante (opcional)</label><input id="mxnActual" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Según comprobante"></div><div><label for="creditQty">Cantidad de créditos</label><input id="creditQty" type="number" min="1" step="1" inputmode="numeric" placeholder="Cantidad"></div><div><label for="salePrice">Precio de venta por crédito (USD)</label><input id="salePrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div><div class="fx-compare"><h3>Mercado y Remitly</h3><label for="fxSource">Conversión que deseas utilizar</label><select id="fxSource"><option value="market">Mercado (referencia)</option><option value="remitly">Remitly (cotización manual)</option></select><p class="muted">Escribe dólares o pesos y se calculará el otro importe con la tasa de referencia de Remitly que tengas configurada.</p><label for="remitlyRate">Tasa de Remitly (MXN por USD)</label><input id="remitlyRate" type="number" min="0.000001" step="any" inputmode="decimal" value="19.049554240430776"><p id="remitlyRateStatus" class="muted" role="status">Referencia de una cotización anterior, no es una tasa en vivo. Confírmala en Remitly antes de enviar dinero.</p><div class="calc-fields"><div><label for="quoteUsd">Dólares (USD)</label><input id="quoteUsd" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></div><div><label for="quoteMxn">Pesos mexicanos (MXN)</label><input id="quoteMxn" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></div></div><div class="line"><span>Tasa efectiva Remitly (MXN/USD)</span><strong id="quoteRate">—</strong></div><button id="editQuote" type="button">Ingresar nueva cotización de Remitly</button><p id="editQuoteStatus" class="muted" role="status">Para actualizar la tasa, escribe directamente el tipo de cambio o ingresa los dos importes de una nueva cotización.</p><p class="muted">Si el importe en USD ya incluye la comisión, no la sumes de nuevo. Usa dólares enviados o el desembolso cotizado de forma coherente en ambos campos.</p></div><button id="getFx" type="button">Actualizar tasa del mercado</button><p id="fxStatus" class="muted" role="status">Consultando la última tasa publicada automáticamente. El importe recibido del comprobante tiene prioridad.</p><div class="muted" style="font-size:11px"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" style="color:#80e9ff">Rates By Exchange Rate API</a> · Alternativa: <a href="https://frankfurter.dev" target="_blank" rel="noopener noreferrer" style="color:#80e9ff">Frankfurter</a></div><button type="reset">Limpiar calculadora</button></form><div class="calc-results" aria-live="polite"><div class="metric">Inversión total con comisión</div><div class="number" id="calcInvest">—</div><div class="line"><span id="mxnLabel">Conversión estimada</span><strong id="calcMxn">—</strong></div><div class="fx-compare" aria-label="Comparación de conversiones"><h3>Comparación para el mismo importe en USD</h3><div class="line"><span>Mercado</span><strong id="marketMxn">—</strong></div><div class="line"><span>Remitly</span><strong id="remitlyMxn">—</strong></div><div class="line"><span>Diferencia (mercado − Remitly)</span><strong id="fxDiff">—</strong></div><p class="muted" id="quoteStatus">Introduce una cotización de Remitly para comparar.</p></div><div class="line"><span>Costo por crédito (USD)</span><strong id="unitUsd">—</strong></div><div class="line"><span>Pesos por crédito (MXN)</span><strong id="unitMxn">—</strong></div><div class="line"><span>Ingresos si vendes todo</span><strong id="calcSales">—</strong></div><div class="line"><span>Ganancia por crédito</span><strong id="unitProfit">—</strong></div><div class="metric" style="margin-top:15px">Ganancia bruta proyectada</div><div class="number" id="calcProfit">—</div><div class="line"><span>Margen bruto sobre ventas</span><strong id="calcMargin">—</strong></div><p class="muted">La proyección supone vender todos los créditos al precio indicado. No incluye otros gastos del negocio. Esta calculadora no guarda ni registra compras todavía.</p></div></div></div>
-<div class="split"><div class="card"><h2>Clientes</h2><p class="muted">No hay clientes registrados.</p><h2 style="margin-top:25px">Movimientos recientes</h2><div id="transactions" aria-live="polite"><p class="muted">No hay movimientos registrados.</p></div></div>
-<div class="card"><h2>Registrar movimiento</h2><form id="movement"><fieldset disabled style="border:0;padding:0;margin:0"><label for="kind">Movimiento</label><select id="kind"><option value="sale">Venta de un crédito</option><option value="purchase">Compra de créditos</option><option value="expense">Otro gasto</option></select><label id="amountLabel" for="amount">Precio de venta ($)</label><input id="amount" type="number" min="0.01" max="1000000" step="0.01" placeholder="0.00" required><button class="primary" type="submit">Registrar movimiento</button></fieldset></form><div class="toast" id="toast" role="status"></div><div class="line"><span>Inversión en créditos (compras)</span><strong id="investment">$0.00</strong></div><div class="line"><span>Otros gastos</span><strong id="expenses">$0.00</strong></div><div class="line"><span>Resultado después de otros gastos</span><strong id="net" class="green">$0.00</strong></div><p class="muted">El registro estará disponible al habilitar el acceso privado y la base de datos. Los importes actuales no representan el saldo real del negocio.</p></div></div></section>
+<section id="admin"><div class="card credit-calc" id="creditCalc">
+<div class="eyebrow">Sunset TV · Finanzas</div><h1>Calculadora de créditos</h1>
+<form id="calcForm" autocomplete="off">
+<div class="simple-currencies">
+<div><label for="mxnTarget">🇲🇽 Pesos mexicanos</label><div class="currency-input"><span>MXN</span><input id="mxnTarget" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+<div><label for="usdSent">🇺🇸 Dólares</label><div class="currency-input"><span>USD</span><input id="usdSent" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+</div>
+<div class="quote-actions"><a id="officialQuote" href="https://www.remitly.com/us/es/money-transfer/send-money-to-mexico" target="_blank" rel="noopener noreferrer">Consultar en Remitly ↗</a><button type="button" id="editQuote">Actualizar cotización</button></div>
+<p id="quoteStatus" class="muted" role="status"></p>
+<div class="simple-invest"><div class="metric">Inversión total en dólares</div><div id="calcInvest" class="number">—</div></div>
+<div class="simple-currencies"><div><label for="creditQty">Cantidad de créditos</label><input id="creditQty" type="number" min="1" step="1" inputmode="numeric" value="100"></div><div><label for="salePrice">Precio de venta por crédito (USD)</label><input id="salePrice" type="number" min="0" step="0.01" inputmode="decimal" value="15"></div></div>
+</form>
+<div class="simple-results" aria-live="polite"><div class="line"><span>Costo por crédito</span><strong id="unitUsd">—</strong></div><div class="line"><span>Ganancia por crédito</span><strong id="unitProfit">—</strong></div><div class="line"><span>Ingresos al vender todos</span><strong id="calcSales">—</strong></div>
+<div class="simple-profit"><div class="metric">Ganancia bruta proyectada</div><div id="calcProfit" class="number green">—</div></div>
+<p class="muted">Calculada al vender todos los créditos. No incluye otros gastos ni representa ganancias ya cobradas.</p></div>
+</div></section>
 <section id="client" class="client hide"><div class="hero brand-hero"><div><div class="eyebrow">Portal del cliente</div><h1>Bienvenido a Sunset TV.</h1><p>Tu suscripción, renovaciones y soporte desde un solo lugar.</p></div><img class="brand-art" src="assets/sunset-preview.webp" alt="Sunset TV, atardecer y triángulo de luces neón" width="192" height="192" decoding="async"></div><div class="card"><div class="line"><h2 style="margin:0">Mi suscripción</h2><span class="tag pending">Sin sesión</span></div><div class="line"><span>Próxima renovación</span><strong>—</strong></div><div class="line"><span>Precio de renovación</span><strong>—</strong></div><button class="primary" id="renew" disabled style="width:100%;margin-top:16px">Solicitar renovación</button><div id="clientStatus" class="toast" role="status"></div></div><div class="card"><h2>Centro de ayuda</h2><p>Los métodos de pago y el contacto de soporte se configurarán cuando el portal privado esté listo.</p></div></section>
 <footer>Sunset TV · Desarrollado por Huxcasti</footer></main>
 <script>
 const $=id=>document.getElementById(id);
 function view(which){for(const key of ['admin','client']){$(key).classList.toggle('hide',key!==which);$(key+'Btn').classList.toggle('active',key===which);$(key+'Btn').setAttribute('aria-pressed',String(key===which))}}
 $('adminBtn').onclick=()=>view('admin');$('clientBtn').onclick=()=>view('client');view('admin');
-$('movement').onsubmit=e=>e.preventDefault();
 
-const calcFields=['usdSent','sendFee','fxRate','mxnActual','creditQty','salePrice'];
-function val(id){const el=$(id);if(el.value.trim()===''||!el.validity.valid)return null;const n=Number(el.value);return Number.isFinite(n)?n:null}
-function currency(n,code){return n===null||!Number.isFinite(n)?'—':new Intl.NumberFormat('en-US',{style:'currency',currency:code,currencyDisplay:'code',minimumFractionDigits:2,maximumFractionDigits:4}).format(n)}
-function showCalc(id,n,code='USD',profit=false){const e=$(id);e.textContent=currency(n,code);if(profit){e.classList.toggle('calc-negative',n!==null&&n<0);e.classList.toggle('calc-positive',n!==null&&n>=0)}}
-function computeCredits(sent,fee,rate,actual,qty,price){const inv=sent!==null&&sent>0&&fee!==null&&fee>=0?sent+fee:null;const mxn=actual!==null&&actual>0?actual:sent!==null&&sent>0&&rate!==null&&rate>0?sent*rate:null;const q=Number.isInteger(qty)&&qty>0?qty:null;const unit=inv!==null&&q!==null?inv/q:null;const mxnUnit=mxn!==null&&q!==null?mxn/q:null;const sales=q!==null&&price!==null&&price>=0?q*price:null;const profit=sales!==null&&inv!==null?sales-inv:null;return {inv,mxn,unit,mxnUnit,sales,profit,unitProfit:unit!==null&&price!==null&&price>=0?price-unit:null,margin:profit!==null&&sales>0?profit/sales*100:null}}
-let quoteEditing=false, confirmedQuote=null;
-const referenceRemitlyRate=19.049554240430776;
-let configuredRemitlyRate=referenceRemitlyRate;
-try{
- const saved=Number(localStorage.getItem('sunset-remitly-rate'));
- if(Number.isFinite(saved)&&saved>0){configuredRemitlyRate=saved;$('remitlyRateStatus').textContent='Tasa guardada en este navegador. Confirma que siga vigente en Remitly.';}
-}catch(e){}
-$('remitlyRate').value=String(configuredRemitlyRate);
-function saveRemitlyRate(rate){
- if(rate===null||!Number.isFinite(rate)||rate<=0)return;
- configuredRemitlyRate=rate;
- try{localStorage.setItem('sunset-remitly-rate',String(rate))}catch(e){}
+const reference={mxn:7500,usd:393.71,date:null};
+let quote=reference;
+try{const q=JSON.parse(localStorage.getItem('sunset-remitly-quote-v2')||'null');if(q&&Number.isFinite(q.mxn)&&q.mxn>0&&Number.isFinite(q.usd)&&q.usd>0&&Number.isFinite(q.date))quote=q}catch(e){}
+let editing=false, direction='mxn';
+const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const read=id=>{const el=$(id);const n=Number(el.value);return el.value.trim()!==''&&el.validity.valid&&Number.isFinite(n)?n:null};
+const round=n=>Math.round((n+Number.EPSILON)*100)/100;
+function sync(){if(editing)return;const rate=quote.mxn/quote.usd;const source=direction==='mxn'?'mxnTarget':'usdSent';const target=direction==='mxn'?'usdSent':'mxnTarget';const n=read(source);const converted=n!==null&&n>0?round(direction==='mxn'?n/rate:n*rate):null;$(target).value=converted!==null&&Number.isFinite(converted)&&converted>0?converted.toFixed(2):'';}
+function render(){
+ const usd=read('usdSent'),mxn=read('mxnTarget'),qty=read('creditQty'),price=read('salePrice');
+ const investment=usd!==null&&usd>0&&mxn!==null&&mxn>0?usd:null;
+ const validQty=Number.isInteger(qty)&&qty>0?qty:null;
+ const cost=investment!==null&&validQty!==null?investment/validQty:null;
+ const sales=validQty!==null&&price!==null&&price>=0?validQty*price:null;
+ const profit=sales!==null&&investment!==null?sales-investment:null;
+ const values={calcInvest:investment,unitUsd:cost,unitProfit:cost!==null&&price!==null?price-cost:null,calcSales:sales,calcProfit:profit};
+ for(const [id,n] of Object.entries(values)){$(id).textContent=n!==null&&Number.isFinite(n)?money.format(n):'—';if(id==='calcProfit'||id==='unitProfit'){$(id).classList.toggle('calc-negative',n!==null&&n<0);$(id).classList.toggle('calc-positive',n!==null&&n>=0)}}
+ const date=quote.date?new Date(quote.date).toLocaleString('es-PR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Puerto_Rico'}):'cotización anterior';
+ const exact=mxn===quote.mxn&&usd===quote.usd;
+ $('quoteStatus').textContent=editing?'Copia los pesos que recibe tu proveedor y el total a pagar en USD (incluidas las comisiones) desde Remitly. Después guarda.':(exact?'Cotización de referencia: ':'Estimación con cotización de referencia: ')+date+'. No es una tasa en vivo.';
 }
-function quoteComparison(sent,marketRate,quoteRate){
- const market=sent!==null&&sent>0&&marketRate!==null&&marketRate>0?sent*marketRate:null;
- const exact=confirmedQuote!==null&&sent!==null&&Math.abs(sent-confirmedQuote.usd)<0.00001&&quoteRate===confirmedQuote.rate;
- const remitly=sent!==null&&sent>0&&quoteRate!==null?(exact?confirmedQuote.mxn:sent*quoteRate):null;
- return {quoteRate,market,remitly,exact,diff:market!==null&&remitly!==null?market-remitly:null};
-}
-let amountDirection='usd';
-function convertAmount(amount,rate,direction){
- if(amount===null||amount<=0||rate===null||rate<=0)return null;
- const result=direction==='mxn'?amount/rate:amount*rate;
- return Number.isFinite(result)?Math.round((result+Number.EPSILON)*100)/100:null;
-}
-function syncAmounts(){
- const marketRate=val('fxRate');
- const rate=$('fxSource').value==='remitly'?val('remitlyRate'):marketRate;
- const from=amountDirection==='mxn'?'mxnTarget':'usdSent';
- const to=amountDirection==='mxn'?'usdSent':'mxnTarget';
- const amount=val(from);
- const result=convertAmount(amount,rate,amountDirection);
- $(to).value=result!==null&&result>0?result.toFixed(2):'';
- $('inlineMxn').textContent=amount===null?'Escribe USD o MXN para convertir.':rate===null?'Falta la tasa seleccionada. Actualiza la tasa del mercado o introduce la cotización de Remitly.':result===null||result<=0?'Importe demasiado pequeño o fuera de rango.':'Conversión estimada · '+(amountDirection==='mxn'?'MXN → USD':'USD → MXN');
-}
-function renderCalc(){
- syncAmounts();
- const [sent,fee,rate,actual,qty,price]=calcFields.map(val);
- const quote=quoteComparison(sent,rate,val('remitlyRate'));
- const remitlyMode=$('fxSource').value==='remitly';
- if(remitlyMode&&!quoteEditing){$('quoteUsd').value=$('usdSent').value;$('quoteMxn').value=$('mxnTarget').value;}
- const target=amountDirection==='mxn'&&sent!==null?val('mxnTarget'):null;
- const x=computeCredits(sent,fee,remitlyMode?quote.quoteRate:rate,actual!==null?actual:target,qty,price);
- $('mxnLabel').textContent=actual!==null?'Pesos recibidos según comprobante':remitlyMode?(quote.exact?'Remitly · cotización ingresada':'Remitly · estimación'):'Mercado · conversión estimada';
- $('quoteRate').textContent=quote.quoteRate===null?'—':quote.quoteRate.toFixed(6);
- showCalc('marketMxn',quote.market,'MXN');
- showCalc('remitlyMxn',quote.remitly,'MXN');
- showCalc('fxDiff',quote.diff,'MXN');
- $('quoteStatus').textContent=quote.quoteRate===null?'Introduce una tasa de Remitly válida.':sent===null?'Introduce dólares o pesos para comparar.':quote.exact?'Cotización manual ingresada. Confirma que siga vigente antes del envío.':'Estimación con tu tasa de Remitly guardada; no es una cotización en vivo.';
- showCalc('calcInvest',x.inv);showCalc('calcMxn',x.mxn,'MXN');
- if(actual!==null)$('inlineMxn').textContent+=' · El comprobante tiene prioridad en el resultado final.';
- showCalc('unitUsd',x.unit);showCalc('unitMxn',x.mxnUnit,'MXN');showCalc('calcSales',x.sales);showCalc('unitProfit',x.unitProfit,'USD',true);showCalc('calcProfit',x.profit,'USD',true);$('calcMargin').textContent=x.margin===null?'—':x.margin.toFixed(2)+'%';
-}
-let rateMode='auto', rateInfo=null, inFlight=false, lastAttempt=0;
-function rateStatus(info){return '1 USD = '+new Intl.NumberFormat('es-MX',{maximumFractionDigits:6}).format(info.rate)+' MXN · '+info.source+' · Publicada: '+info.date+' · Tasa de referencia, puede diferir del envío.'}
-async function getJson(url){const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),6500);try{const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);return await response.json()}finally{clearTimeout(timeout)}}
-function parseER(data){const rate=data.rates?.MXN;if(data.result!=='success'||data.base_code!=='USD'||!Number.isFinite(rate)||rate<=0||!Number.isFinite(data.time_last_update_unix)||data.time_last_update_unix<=0)throw Error('invalid rate');return {rate,source:'ExchangeRate-API',date:new Date(data.time_last_update_unix*1000).toLocaleString('es-PR',{timeZone:'America/Puerto_Rico',dateStyle:'medium',timeStyle:'short'})+' (PR)'}}
-function parseFrank(data){const rate=data.rates?.MXN;if(data.base!=='USD'||!Number.isFinite(rate)||rate<=0||!/^\d{4}-\d{2}-\d{2}$/.test(data.date))throw Error('invalid rate');return {rate,source:'Frankfurter',date:data.date}}
-async function refreshFx(force=false){if(inFlight||(!force&&rateMode==='manual')||(!force&&Date.now()-lastAttempt<(rateInfo?3600000:15000)))return;inFlight=true;lastAttempt=Date.now();if(force)rateMode='auto';const button=$('getFx');button.disabled=true;$('fxStatus').textContent='Consultando tasa de referencia…';try{let info;try{info=parseER(await getJson('https://open.er-api.com/v6/latest/USD'))}catch(e){info=parseFrank(await getJson('https://api.frankfurter.dev/v1/latest?base=USD&symbols=MXN'))}rateInfo=info;if(rateMode==='auto'){$('fxRate').value=String(info.rate);$('fxStatus').textContent=rateStatus(info);renderCalc()}}catch(e){if(rateMode==='auto'){$('fxStatus').textContent=rateInfo?'No se pudo actualizar. Última tasa consultada: '+rateStatus(rateInfo):'No se pudo obtener la tasa. Pulsa Actualizar o escribe la tasa de tu comprobante.';if(rateInfo){$('fxRate').value=String(rateInfo.rate);renderCalc()}}}finally{inFlight=false;button.disabled=false}}
+$('mxnTarget').value=quote.mxn.toFixed(2);$('usdSent').value=quote.usd.toFixed(2);
 $('calcForm').addEventListener('submit',e=>e.preventDefault());
-$('fxSource').addEventListener('change',renderCalc);
-$('calcForm').addEventListener('input',e=>{
- const id=e.target.id;
- if(id==='usdSent')amountDirection='usd';
- if(id==='mxnTarget')amountDirection='mxn';
- if(id==='quoteUsd'||id==='quoteMxn'){
-  if(quoteEditing)return;
-  amountDirection=id==='quoteMxn'?'mxn':'usd';
-  $('fxSource').value='remitly';
-  $(amountDirection==='mxn'?'mxnTarget':'usdSent').value=e.target.value;
- }
- if(id==='remitlyRate'){
-  confirmedQuote=null;
-  $('remitlyRateStatus').textContent='Tasa introducida manualmente. Confirma que siga vigente en Remitly.';
- }
- if(id==='fxRate'){rateMode='manual';$('fxStatus').textContent='Tipo de cambio ingresado manualmente.'}
- renderCalc();
- if(['usdSent','mxnTarget','quoteUsd','quoteMxn'].includes(id)&&rateMode==='auto')refreshFx();
-});
-$('remitlyRate').addEventListener('change',()=>saveRemitlyRate(val('remitlyRate')));
+$('calcForm').addEventListener('input',e=>{if(e.target.id==='mxnTarget'||e.target.id==='usdSent'){direction=e.target.id==='mxnTarget'?'mxn':'usd';sync()}render()});
 $('editQuote').addEventListener('click',()=>{
- if(!quoteEditing){
-  quoteEditing=true;
-  $('quoteUsd').value='';$('quoteMxn').value='';
-  $('editQuote').textContent='Guardar tasa de la nueva cotización';
-  $('editQuoteStatus').textContent='Copia los dos importes exactos de Remitly. En este modo se editan por separado.';
-  $('quoteUsd').focus();return;
- }
- const usd=val('quoteUsd'),mxn=val('quoteMxn');
- if(usd===null||mxn===null){$('editQuoteStatus').textContent='Introduce ambos importes mayores que cero.';return;}
- const rate=mxn/usd;
- if(!Number.isFinite(rate)||rate<0.000001){$('editQuoteStatus').textContent='La tasa calculada no es válida.';return;}
- confirmedQuote={usd,mxn,rate};saveRemitlyRate(rate);$('remitlyRate').value=String(rate);
- $('remitlyRateStatus').textContent='Tasa calculada con tu nueva cotización manual; confirma su vigencia en Remitly.';
- quoteEditing=false;$('editQuote').textContent='Ingresar nueva cotización de Remitly';
- $('editQuoteStatus').textContent='Tasa actualizada. Ya puedes convertir en ambos sentidos.';
- $('fxSource').value='remitly';amountDirection='mxn';$('mxnTarget').value=String(mxn);renderCalc();
+ if(!editing){editing=true;$('editQuote').textContent='Guardar cotización';render();$('mxnTarget').focus();return}
+ const mxn=read('mxnTarget'),usd=read('usdSent');
+ if(mxn===null||usd===null||mxn<=0||usd<=0){$('quoteStatus').textContent='Introduce los dos importes mayores que cero.';return}
+ quote={mxn,usd,date:Date.now()};try{localStorage.setItem('sunset-remitly-quote-v2',JSON.stringify(quote))}catch(e){}
+ editing=false;$('editQuote').textContent='Actualizar cotización';render()
 });
-$('calcForm').addEventListener('reset',()=>{setTimeout(()=>{amountDirection='usd';quoteEditing=false;confirmedQuote=null;$('remitlyRate').value=String(configuredRemitlyRate);$('editQuote').textContent='Ingresar nueva cotización de Remitly';$('editQuoteStatus').textContent='La tasa configurada se conserva. Introduce otra cotización si deseas actualizarla.';rateMode='auto';if(rateInfo){$('fxRate').value=String(rateInfo.rate);$('fxStatus').textContent=rateStatus(rateInfo)}else{$('fxStatus').textContent='Consultando tasa de referencia…'}renderCalc();refreshFx()},0)});
-$('getFx').addEventListener('click',()=>refreshFx(true));
-window.addEventListener('focus',()=>refreshFx());document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFx()});setInterval(()=>{if(!document.hidden)refreshFx()},3600000);
-renderCalc();refreshFx(true);
+render();
 </script></body></html>
