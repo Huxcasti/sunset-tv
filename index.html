@@ -41,7 +41,7 @@ button:disabled,fieldset:disabled{opacity:.55;cursor:not-allowed}fieldset:disabl
 <header><div class="brand">Sunset TV</div><nav aria-label="Áreas de Sunset TV"><button id="adminBtn" class="active" type="button">Administración</button><button id="clientBtn" type="button">Clientes</button></nav></header>
 <main>
 <section id="admin"><div class="card credit-calc" id="creditCalc">
-<div class="eyebrow">Sunset TV · Finanzas</div><h1>Calculadora de créditos</h1>
+<div class="eyebrow">Sunset TV · Finanzas</div><h1>Control de créditos</h1><div class="simple-invest" aria-live="polite"><div class="metric">Créditos disponibles de la inversión seleccionada</div><div id="liveStock" class="number green">—</div><p id="liveStockDetail" class="muted" style="margin:6px 0 0">Selecciona una inversión registrada.</p></div><label for="saleBatch">Inversión de origen</label><select id="saleBatch"></select><p id="saleBatchInfo" class="muted"></p><details id="quoteDetails"><summary style="cursor:pointer;color:#c5b0f5">Conversor y simulación de una nueva compra</summary>
 <form id="calcForm" autocomplete="off">
 <div class="simple-currencies">
 <div><label for="mxnTarget">🇲🇽 Pesos mexicanos</label><div class="currency-input"><span>MXN</span><input id="mxnTarget" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
@@ -50,15 +50,14 @@ button:disabled,fieldset:disabled{opacity:.55;cursor:not-allowed}fieldset:disabl
 <div class="quote-actions"><a id="officialQuote" href="https://www.remitly.com/us/es/money-transfer/send-money-to-mexico" target="_blank" rel="noopener noreferrer">Consultar en Remitly ↗</a><button type="button" id="editQuote">Actualizar cotización</button></div>
 <p id="quoteStatus" class="muted" role="status"></p>
 <div class="simple-invest"><div class="metric">Inversión total en dólares</div><div id="calcInvest" class="number">—</div></div>
-<div><label for="creditQty">Cantidad de créditos comprados</label><input id="creditQty" type="number" min="1" step="1" inputmode="numeric" value="100"></div>
-<div class="tier-panel"><h2>Ventas por precio</h2><p class="muted">Indica cuántos créditos vendes a cada precio.</p>
+<div><label for="creditQty">Créditos de una nueva compra (simulación)</label><input id="creditQty" type="number" min="1" step="1" inputmode="numeric" value="100"></div>
+</form></details><div class="tier-panel"><h2>Ventas por precio</h2><p class="muted">Indica cuántos créditos vendes a cada precio.</p>
 <div class="tier-row"><label for="qty15"><strong>$15</strong> <span>por crédito</span></label><input id="qty15" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 15 dólares"><div class="tier-total"><strong id="sales15">$0.00</strong><small id="profit15">—</small></div></div><div class="tier-row"><label for="qty20"><strong>$20</strong> <span>por crédito</span></label><input id="qty20" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 20 dólares"><div class="tier-total"><strong id="sales20">$0.00</strong><small id="profit20">—</small></div></div><div class="tier-row"><label for="qty25"><strong>$25</strong> <span>por crédito</span></label><input id="qty25" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 25 dólares"><div class="tier-total"><strong id="sales25">$0.00</strong><small id="profit25">—</small></div></div>
 <p id="allocation" class="muted" role="status"></p></div>
-</form>
-<div class="simple-results" aria-live="polite"><div class="line"><span>Costo por crédito</span><strong id="unitUsd">—</strong></div><div class="line"><span>Créditos asignados</span><strong id="assigned">0</strong></div><div class="line"><span>Créditos sin asignar</span><strong id="remaining">100</strong></div><div class="line"><span>Ingresos totales</span><strong id="calcSales">—</strong></div><div class="line"><span>Costo de créditos asignados</span><strong id="soldCost">—</strong></div><div class="line"><span>Saldo tras recuperar la inversión</span><strong id="cashBalance">—</strong></div>
-<div class="simple-profit"><div class="metric">Ganancia bruta de créditos asignados</div><div id="calcProfit" class="number green">—</div></div>
-<p class="muted">Proyección según las cantidades indicadas. La ganancia bruta resta el costo de los créditos asignados; el saldo resta toda la inversión. No incluye otros gastos.</p></div>
-<div class="monthly-save"><h2>Registrar cobro real</h2><label for="saleBatch">Inversión de origen</label><select id="saleBatch"></select><p id="saleBatchInfo" class="muted"></p><label for="saleCustomer">Cliente o referencia (opcional)</label><input id="saleCustomer" maxlength="100" autocomplete="off" placeholder="Nombre o referencia"><label for="saleDate">Fecha de cobro</label><input type="date" id="saleDate"><label class="confirm-sale"><input type="checkbox" id="confirmSale"> Confirmo que recibí estos pagos y que seleccioné la inversión correcta.</label><button id="saveSales" class="primary" type="button">Registrar ventas cobradas</button><p id="saveStatus" class="muted" role="status"></p></div>
+<div class="simple-results" aria-live="polite"><div class="line"><span>Costo por crédito</span><strong id="unitUsd">—</strong></div><div class="line"><span>Créditos de este cobro</span><strong id="assigned">0</strong></div><div class="line"><span>Disponibles después de este cobro</span><strong id="remaining">—</strong></div><div class="line"><span>Ingresos totales</span><strong id="calcSales">—</strong></div><div class="line"><span>Costo de créditos asignados</span><strong id="soldCost">—</strong></div><div class="line"><span>Saldo acumulado tras este cobro</span><strong id="cashBalance">—</strong></div>
+<div class="simple-profit"><div class="metric">Ganancia bruta de este cobro</div><div id="calcProfit" class="number green">—</div></div>
+<p class="muted">Vista previa del cobro: el inventario real cambia únicamente al guardar. La ganancia resta el costo de los créditos vendidos; el saldo acumulado resta toda la inversión. No incluye otros gastos.</p></div>
+<div class="monthly-save"><h2>Registrar cobro real</h2><label for="saleCustomer">Cliente o referencia (opcional)</label><input id="saleCustomer" maxlength="100" autocomplete="off" placeholder="Nombre o referencia"><label for="saleDate">Fecha de cobro</label><input type="date" id="saleDate"><label class="confirm-sale"><input type="checkbox" id="confirmSale"> Confirmo que recibí estos pagos y que seleccioné la inversión correcta.</label><button id="saveSales" class="primary" type="button">Registrar ventas cobradas</button><p id="saveStatus" class="muted" role="status"></p></div>
 </div>
 <div class="card monthly-card" id="investments"><div class="eyebrow">Compras de créditos</div><h2>Registrar inversión</h2><form id="purchaseForm"><label for="purchaseDate">Fecha de pago al proveedor</label><input id="purchaseDate" type="date" required><div class="simple-currencies"><div><label for="purchaseUsd">Total pagado (USD)</label><input id="purchaseUsd" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="0.00"></div><div><label for="purchaseQty">Créditos recibidos</label><input id="purchaseQty" type="number" min="1" step="1" inputmode="numeric" required></div></div><button class="primary" type="submit">Guardar inversión</button><p id="purchaseStatus" class="muted" role="status"></p></form><h2 style="margin-top:24px">Seguimiento de la inversión</h2><label for="batchFilter">Selecciona la inversión</label><select id="batchFilter"></select><p id="batchPeriod" class="muted"></p><div class="line"><span>Inversión original</span><strong id="batchInvest">—</strong></div><div class="line"><span>Costo por crédito</span><strong id="batchUnit">—</strong></div><div class="line"><span>Créditos vendidos / comprados</span><strong id="batchQty">—</strong></div><div class="line"><span>Créditos disponibles</span><strong id="batchRemaining">—</strong></div><div class="line"><span>Total cobrado desde la compra</span><strong id="batchRevenue">—</strong></div><div class="line"><span>Falta recuperar de la inversión</span><strong id="batchRecover">—</strong></div><div class="line"><span>Saldo de efectivo (cobros menos inversión)</span><strong id="batchCash">—</strong></div><div class="simple-profit"><div class="metric">Ganancia bruta de créditos vendidos</div><div id="batchProfit" class="number green">—</div></div><p class="muted">La ganancia resta el costo de los créditos vendidos; el saldo de efectivo resta toda la compra. Solo se cuentan cobros vinculados a esta inversión hasta hoy.</p><button id="deletePurchase" type="button" style="width:100%;margin-top:10px">Eliminar inversión seleccionada</button><button id="exportPurchases" type="button" style="width:100%;margin-top:10px">Exportar inversiones CSV</button></div>
 <div class="card monthly-card"><div class="eyebrow">Historial de ventas</div><h2>Resumen mensual</h2><label for="monthFilter">Selecciona el mes</label><input id="monthFilter" type="month">
@@ -87,8 +86,15 @@ function sync(){if(editing)return;const rate=quote.mxn/quote.usd;const source=di
 function render(){
  const usd=read('usdSent'),mxn=read('mxnTarget'),qty=read('creditQty');
  const investment=usd!==null&&usd>0&&mxn!==null&&mxn>0?usd:null;
- const validQty=Number.isSafeInteger(qty)&&qty>0?qty:null;
- const cost=investment!==null&&validQty!==null?investment/validQty:null;
+ const b=historyReadable&&purchasesReadable?findBatch($('saleBatch').value):null;
+ const originalQty=b?b.qty:Number.isSafeInteger(qty)&&qty>0?qty:null;
+ const sold=b?batchSold(b):0;
+ const validQty=originalQty!==null?Math.max(0,originalQty-sold):null;
+ const baseInvestment=b?b.usd:investment;
+ const cost=baseInvestment!==null&&originalQty!==null?baseInvestment/originalQty:null;
+ const previousRevenue=b?history.filter(x=>x.batchId===b.id).reduce((sum,x)=>sum+totals(x).revenue,0):0;
+ $('liveStock').textContent=b?String(validQty):'—';
+ $('liveStockDetail').textContent=b?sold+' vendidos de '+originalQty+' comprados · '+money.format(cost)+' por crédito':'Selecciona una inversión registrada. Las cifras de la calculadora son una simulación.';
  const tiers=[15,20,25].map(price=>({price,count:read('qty'+price)}));
  const validCounts=tiers.every(t=>Number.isSafeInteger(t.count)&&t.count>=0);
  const assigned=validCounts?tiers.reduce((sum,t)=>sum+t.count,0):null;
@@ -96,12 +102,12 @@ function render(){
  const sales=valid?tiers.reduce((sum,t)=>sum+t.count*t.price,0):null;
  const soldCost=valid&&cost!==null?assigned*cost:null;
  const profit=sales!==null&&soldCost!==null?sales-soldCost:null;
- const cash=sales!==null&&investment!==null?sales-investment:null;
+ const cash=sales!==null&&baseInvestment!==null?previousRevenue+sales-baseInvestment:null;
  const values={calcInvest:investment,unitUsd:cost,calcSales:sales,soldCost,cashBalance:cash,calcProfit:profit};
  for(const [id,n] of Object.entries(values)){$(id).textContent=n!==null&&Number.isFinite(n)?money.format(n):'—';if(id==='calcProfit'||id==='cashBalance'){$(id).classList.toggle('calc-negative',n!==null&&n<0);$(id).classList.toggle('calc-positive',n!==null&&n>=0)}}
  $('assigned').textContent=assigned===null?'—':String(assigned);
  $('remaining').textContent=valid?String(validQty-assigned):'—';
- $('allocation').textContent=!validCounts?'Introduce cantidades enteras de cero o más.':validQty===null?'Introduce una cantidad válida de créditos comprados.':!valid?'Has asignado más créditos de los que compraste. Corrige las cantidades.':validQty===assigned?'Todos los créditos están asignados.':(validQty-assigned)+' créditos pendientes de asignar.';
+ $('allocation').textContent=!validCounts?'Introduce cantidades enteras de cero o más.':validQty===null?'Introduce una cantidad válida de créditos comprados.':!valid?'La cantidad supera los créditos disponibles. Corrige las cantidades.':validQty===assigned?'No quedarán créditos después de este cobro.':(validQty-assigned)+' créditos disponibles después de este cobro.';
  $('allocation').classList.toggle('calc-negative',!valid);
  for(const t of tiers){$('sales'+t.price).textContent=valid?money.format(t.count*t.price):'—';$('profit'+t.price).textContent=cost!==null?money.format(t.price-cost)+' ganancia / crédito':'—';}
  const date=quote.date?new Date(quote.date).toLocaleString('es-PR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Puerto_Rico'}):'cotización anterior';
@@ -111,6 +117,7 @@ function render(){
 $('mxnTarget').value=quote.mxn.toFixed(2);$('usdSent').value=quote.usd.toFixed(2);
 $('calcForm').addEventListener('submit',e=>e.preventDefault());
 $('calcForm').addEventListener('input',e=>{if(e.target.id==='mxnTarget'||e.target.id==='usdSent'){direction=e.target.id==='mxnTarget'?'mxn':'usd';sync()}render()});
+[15,20,25].forEach(p=>$('qty'+p).addEventListener('input',render));
 $('editQuote').addEventListener('click',()=>{
  if(!editing){editing=true;$('editQuote').textContent='Guardar cotización';render();$('mxnTarget').focus();return}
  const mxn=read('mxnTarget'),usd=read('usdSent');
@@ -118,7 +125,6 @@ $('editQuote').addEventListener('click',()=>{
  quote={mxn,usd,date:Date.now()};try{localStorage.setItem('sunset-remitly-quote-v2',JSON.stringify(quote))}catch(e){}
  editing=false;$('editQuote').textContent='Actualizar cotización';render()
 });
-render();
 
 const historyKey='sunset-monthly-sales-v1';
 let history=[],historyReadable=true;
@@ -145,10 +151,10 @@ function renderBatch(){
  Object.entries(vals).forEach(([id,n])=>{$(id).textContent=money.format(n);$(id).classList.toggle('calc-negative',n<0)});
  $('batchQty').textContent=t.qty+' / '+b.qty;$('batchRemaining').textContent=String(b.qty-batchSold(b));$('deletePurchase').disabled=batchSold(b)>0;
 }
-function saleBatchInfo(){const b=findBatch($('saleBatch').value);$('saleDate').min=b?b.date:'';$('saleBatchInfo').textContent=b?money.format(b.usd/b.qty)+' por crédito · '+(b.qty-batchSold(b))+' disponibles. El costo real se toma de esta compra, no del conversor.':'Registra una inversión en la sección de abajo antes de guardar cobros.';$('saveSales').disabled=!b||!purchasesReadable||!historyReadable;}
-function refreshBatches(preferred){for(const id of ['saleBatch','batchFilter']){const el=$(id),old=preferred||el.value;el.replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent='Seleccionar inversión';el.append(empty);for(const b of [...purchases].sort((a,b)=>b.date.localeCompare(a.date))){const o=document.createElement('option');o.value=b.id;o.textContent=b.date+' · '+money.format(b.usd)+' · '+b.qty+' créditos';el.append(o)}el.value=findBatch(old)?old:(purchases.length===1?purchases[0].id:'')}saleBatchInfo();renderBatch()}
+function saleBatchInfo(){const b=findBatch($('saleBatch').value);$('saleDate').min=b?b.date:'';$('saleBatchInfo').textContent=b?money.format(b.usd/b.qty)+' por crédito · '+(b.qty-batchSold(b))+' disponibles. El costo real se toma de esta compra, no del conversor.':'Registra una inversión en la sección de abajo antes de guardar cobros.';$('saveSales').disabled=!b||!purchasesReadable||!historyReadable||batchSold(b)>=b.qty;render();}
+function refreshBatches(preferred){for(const id of ['saleBatch','batchFilter']){const el=$(id),old=preferred||el.value;el.replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent='Seleccionar inversión';el.append(empty);for(const b of [...purchases].sort((a,b)=>b.date.localeCompare(a.date))){const o=document.createElement('option');o.value=b.id;o.textContent=b.date+' · '+money.format(b.usd)+' · '+Math.max(0,b.qty-batchSold(b))+'/'+b.qty+' disponibles';el.append(o)}el.value=findBatch(old)?old:(purchases.length===1?purchases[0].id:'')}saleBatchInfo();renderBatch()}
 $('purchaseForm').addEventListener('submit',e=>{e.preventDefault();const date=$('purchaseDate').value,usd=read('purchaseUsd'),qty=read('purchaseQty');if(!date||date>today||!Number.isFinite(usd)||usd<=0||!Number.isSafeInteger(qty)||qty<=0)return;const b={id:newId(),date,usd,qty};if(purchases.some(x=>x.date===date&&x.usd===usd&&x.qty===qty)&&!confirm('Ya existe una inversión igual. ¿Registrar otra?'))return;if(!persistPurchases([...purchases,b]))return;refreshBatches(b.id);$('purchaseUsd').value='';$('purchaseQty').value='';$('purchaseStatus').textContent='Inversión guardada. Ya puedes registrar sus cobros.';});
-$('saleBatch').addEventListener('change',saleBatchInfo);$('batchFilter').addEventListener('change',renderBatch);
+$('saleBatch').addEventListener('change',()=>{saleBatchInfo();$('batchFilter').value=$('saleBatch').value;renderBatch()});$('batchFilter').addEventListener('change',renderBatch);
 $('deletePurchase').onclick=()=>{const b=findBatch($('batchFilter').value);if(!b||!historyReadable||batchSold(b)>0)return;if(confirm('¿Eliminar esta inversión sin cobros vinculados?')&&persistPurchases(purchases.filter(x=>x.id!==b.id)))refreshBatches()};
 $('exportPurchases').onclick=()=>{if(!purchasesReadable)return;const lines=['ID,Fecha,Inversion USD,Creditos',...purchases.map(x=>[x.id,x.date,x.usd.toFixed(2),x.qty].join(','))];downloadCsv(lines,'sunset-tv-inversiones.csv')};
 function downloadCsv(lines,name){const url=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -171,7 +177,7 @@ $('saveSales').addEventListener('click',()=>{
  const entry={id:newId(),date,counts,unit:b.usd/b.qty,batchId:b.id,customer:$('saleCustomer').value.trim()};
  if(history.some(x=>x.batchId===b.id&&x.date===date&&x.customer===entry.customer&&x.counts.every((n,i)=>n===counts[i]))&&!confirm('Ya existe un cobro igual. ¿Registrar otro?'))return;
  if(!persist([...history,entry]))return;
- $('monthFilter').value=date.slice(0,7);[15,20,25].forEach(p=>$('qty'+p).value='0');$('confirmSale').checked=false;$('saleCustomer').value='';render();renderMonth();refreshBatches();$('batchFilter').value=b.id;renderBatch();$('saveStatus').textContent='Cobros guardados. Se sumaron al mes y a la inversión seleccionada.';
+ $('monthFilter').value=date.slice(0,7);[15,20,25].forEach(p=>$('qty'+p).value='0');$('confirmSale').checked=false;$('saleCustomer').value='';render();renderMonth();refreshBatches();$('batchFilter').value=b.id;renderBatch();$('saveStatus').textContent='Cobros guardados. Se sumaron al mes y a la inversión seleccionada. Quedan '+(b.qty-batchSold(b))+' créditos disponibles.';
 });
 const csvText=v=>'"'+(/^[=+\-@\t\r]/.test(v)?"'"+v:v).replace(/"/g,'""')+'"';
 $('exportSales').addEventListener('click',()=>{
