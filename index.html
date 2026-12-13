@@ -35,6 +35,7 @@ button:disabled,fieldset:disabled{opacity:.55;cursor:not-allowed}fieldset:disabl
 
 /* Simplified financial calculator */
 #admin{max-width:660px;margin:0 auto}.credit-calc{padding:24px;margin-top:0}.credit-calc h1{font-size:clamp(26px,5vw,36px);margin:8px 0 22px}.simple-currencies{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.simple-currencies>div{min-width:0}.simple-currencies label{margin-top:0;min-height:34px;display:flex;align-items:flex-end;line-height:1.3}.currency-input{position:relative}.currency-input span{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:11px;color:#b6a6d7;pointer-events:none}.currency-input input{padding-left:43px;font-size:clamp(16px,3.3vw,24px);font-weight:700;font-variant-numeric:tabular-nums;min-height:57px;min-width:0}.currency-input input::-webkit-inner-spin-button,.currency-input input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.currency-input input{appearance:textfield;-moz-appearance:textfield}.quote-actions{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px}.quote-actions a{color:#80e9ff;font-size:12px;text-decoration:none}.quote-actions button{width:auto;margin:0;padding:8px 10px;font-size:12px}.simple-invest,.simple-profit{border:1px solid var(--edge);border-radius:13px;background:#110f217a;padding:16px;margin:16px 0 22px}.simple-invest .number,.simple-profit .number{font-size:clamp(30px,7vw,43px);margin:4px 0 0;font-variant-numeric:tabular-nums}.simple-results{margin-top:14px}.simple-results .line strong{text-align:right;white-space:nowrap}.simple-profit{margin:16px 0 4px}.simple-profit .number.calc-negative{color:#ff9baf}.simple-results p{margin-bottom:0}#quoteStatus{font-size:12px;line-height:1.45;margin:8px 0 0;min-height:34px}@media(max-width:700px){.credit-calc{padding:16px}.simple-currencies{gap:8px}.currency-input span{left:8px}.currency-input input{padding-left:38px;padding-right:6px}.simple-currencies label{font-size:12px}}
+.tier-panel{margin-top:22px}.tier-panel h2{margin-bottom:4px}.tier-panel p{margin:4px 0 10px}.tier-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(54px,75px) minmax(0,1.35fr);gap:10px;align-items:center;border-bottom:1px solid var(--edge);padding:12px 0}.tier-row label{margin:0;line-height:1.3}.tier-row label strong{font-size:20px;color:#f0dfff;display:block}.tier-row label span,.tier-total small{font-size:11px;color:#b0b6c9}.tier-row input{text-align:center;padding:10px 5px;min-width:0}.tier-total{text-align:right;min-width:0}.tier-total strong,.tier-total small{display:block;overflow-wrap:anywhere}.simple-results .line span{min-width:0}.simple-results .line strong.calc-negative,.simple-profit .number.calc-negative{color:#ff9baf}@media(max-width:380px){.tier-row{gap:5px;grid-template-columns:minmax(0,1fr) 52px minmax(0,1.35fr)}}
 </style></head><body>
 <header><div class="brand">Sunset TV</div><nav aria-label="Áreas de Sunset TV"><button id="adminBtn" class="active" type="button">Administración</button><button id="clientBtn" type="button">Clientes</button></nav></header>
 <main>
@@ -48,11 +49,14 @@ button:disabled,fieldset:disabled{opacity:.55;cursor:not-allowed}fieldset:disabl
 <div class="quote-actions"><a id="officialQuote" href="https://www.remitly.com/us/es/money-transfer/send-money-to-mexico" target="_blank" rel="noopener noreferrer">Consultar en Remitly ↗</a><button type="button" id="editQuote">Actualizar cotización</button></div>
 <p id="quoteStatus" class="muted" role="status"></p>
 <div class="simple-invest"><div class="metric">Inversión total en dólares</div><div id="calcInvest" class="number">—</div></div>
-<div class="simple-currencies"><div><label for="creditQty">Cantidad de créditos</label><input id="creditQty" type="number" min="1" step="1" inputmode="numeric" value="100"></div><div><label for="salePrice">Precio de venta por crédito (USD)</label><input id="salePrice" type="number" min="0" step="0.01" inputmode="decimal" value="15"></div></div>
+<div><label for="creditQty">Cantidad de créditos comprados</label><input id="creditQty" type="number" min="1" step="1" inputmode="numeric" value="100"></div>
+<div class="tier-panel"><h2>Ventas por precio</h2><p class="muted">Indica cuántos créditos vendes a cada precio.</p>
+<div class="tier-row"><label for="qty15"><strong>$15</strong> <span>por crédito</span></label><input id="qty15" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 15 dólares"><div class="tier-total"><strong id="sales15">$0.00</strong><small id="profit15">—</small></div></div><div class="tier-row"><label for="qty20"><strong>$20</strong> <span>por crédito</span></label><input id="qty20" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 20 dólares"><div class="tier-total"><strong id="sales20">$0.00</strong><small id="profit20">—</small></div></div><div class="tier-row"><label for="qty25"><strong>$25</strong> <span>por crédito</span></label><input id="qty25" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 25 dólares"><div class="tier-total"><strong id="sales25">$0.00</strong><small id="profit25">—</small></div></div>
+<p id="allocation" class="muted" role="status"></p></div>
 </form>
-<div class="simple-results" aria-live="polite"><div class="line"><span>Costo por crédito</span><strong id="unitUsd">—</strong></div><div class="line"><span>Ganancia por crédito</span><strong id="unitProfit">—</strong></div><div class="line"><span>Ingresos al vender todos</span><strong id="calcSales">—</strong></div>
-<div class="simple-profit"><div class="metric">Ganancia bruta proyectada</div><div id="calcProfit" class="number green">—</div></div>
-<p class="muted">Calculada al vender todos los créditos. No incluye otros gastos ni representa ganancias ya cobradas.</p></div>
+<div class="simple-results" aria-live="polite"><div class="line"><span>Costo por crédito</span><strong id="unitUsd">—</strong></div><div class="line"><span>Créditos asignados</span><strong id="assigned">0</strong></div><div class="line"><span>Créditos sin asignar</span><strong id="remaining">100</strong></div><div class="line"><span>Ingresos totales</span><strong id="calcSales">—</strong></div><div class="line"><span>Costo de créditos asignados</span><strong id="soldCost">—</strong></div><div class="line"><span>Saldo tras recuperar la inversión</span><strong id="cashBalance">—</strong></div>
+<div class="simple-profit"><div class="metric">Ganancia bruta de créditos asignados</div><div id="calcProfit" class="number green">—</div></div>
+<p class="muted">Proyección según las cantidades indicadas. La ganancia bruta resta el costo de los créditos asignados; el saldo resta toda la inversión. No incluye otros gastos.</p></div>
 </div></section>
 <section id="client" class="client hide"><div class="hero brand-hero"><div><div class="eyebrow">Portal del cliente</div><h1>Bienvenido a Sunset TV.</h1><p>Tu suscripción, renovaciones y soporte desde un solo lugar.</p></div><img class="brand-art" src="assets/sunset-preview.webp" alt="Sunset TV, atardecer y triángulo de luces neón" width="192" height="192" decoding="async"></div><div class="card"><div class="line"><h2 style="margin:0">Mi suscripción</h2><span class="tag pending">Sin sesión</span></div><div class="line"><span>Próxima renovación</span><strong>—</strong></div><div class="line"><span>Precio de renovación</span><strong>—</strong></div><button class="primary" id="renew" disabled style="width:100%;margin-top:16px">Solicitar renovación</button><div id="clientStatus" class="toast" role="status"></div></div><div class="card"><h2>Centro de ayuda</h2><p>Los métodos de pago y el contacto de soporte se configurarán cuando el portal privado esté listo.</p></div></section>
 <footer>Sunset TV · Desarrollado por Huxcasti</footer></main>
@@ -70,14 +74,25 @@ const read=id=>{const el=$(id);const n=Number(el.value);return el.value.trim()!=
 const round=n=>Math.round((n+Number.EPSILON)*100)/100;
 function sync(){if(editing)return;const rate=quote.mxn/quote.usd;const source=direction==='mxn'?'mxnTarget':'usdSent';const target=direction==='mxn'?'usdSent':'mxnTarget';const n=read(source);const converted=n!==null&&n>0?round(direction==='mxn'?n/rate:n*rate):null;$(target).value=converted!==null&&Number.isFinite(converted)&&converted>0?converted.toFixed(2):'';}
 function render(){
- const usd=read('usdSent'),mxn=read('mxnTarget'),qty=read('creditQty'),price=read('salePrice');
+ const usd=read('usdSent'),mxn=read('mxnTarget'),qty=read('creditQty');
  const investment=usd!==null&&usd>0&&mxn!==null&&mxn>0?usd:null;
- const validQty=Number.isInteger(qty)&&qty>0?qty:null;
+ const validQty=Number.isSafeInteger(qty)&&qty>0?qty:null;
  const cost=investment!==null&&validQty!==null?investment/validQty:null;
- const sales=validQty!==null&&price!==null&&price>=0?validQty*price:null;
- const profit=sales!==null&&investment!==null?sales-investment:null;
- const values={calcInvest:investment,unitUsd:cost,unitProfit:cost!==null&&price!==null?price-cost:null,calcSales:sales,calcProfit:profit};
- for(const [id,n] of Object.entries(values)){$(id).textContent=n!==null&&Number.isFinite(n)?money.format(n):'—';if(id==='calcProfit'||id==='unitProfit'){$(id).classList.toggle('calc-negative',n!==null&&n<0);$(id).classList.toggle('calc-positive',n!==null&&n>=0)}}
+ const tiers=[15,20,25].map(price=>({price,count:read('qty'+price)}));
+ const validCounts=tiers.every(t=>Number.isSafeInteger(t.count)&&t.count>=0);
+ const assigned=validCounts?tiers.reduce((sum,t)=>sum+t.count,0):null;
+ const valid=validQty!==null&&assigned!==null&&Number.isSafeInteger(assigned)&&assigned<=validQty;
+ const sales=valid?tiers.reduce((sum,t)=>sum+t.count*t.price,0):null;
+ const soldCost=valid&&cost!==null?assigned*cost:null;
+ const profit=sales!==null&&soldCost!==null?sales-soldCost:null;
+ const cash=sales!==null&&investment!==null?sales-investment:null;
+ const values={calcInvest:investment,unitUsd:cost,calcSales:sales,soldCost,cashBalance:cash,calcProfit:profit};
+ for(const [id,n] of Object.entries(values)){$(id).textContent=n!==null&&Number.isFinite(n)?money.format(n):'—';if(id==='calcProfit'||id==='cashBalance'){$(id).classList.toggle('calc-negative',n!==null&&n<0);$(id).classList.toggle('calc-positive',n!==null&&n>=0)}}
+ $('assigned').textContent=assigned===null?'—':String(assigned);
+ $('remaining').textContent=valid?String(validQty-assigned):'—';
+ $('allocation').textContent=!validCounts?'Introduce cantidades enteras de cero o más.':validQty===null?'Introduce una cantidad válida de créditos comprados.':!valid?'Has asignado más créditos de los que compraste. Corrige las cantidades.':validQty===assigned?'Todos los créditos están asignados.':(validQty-assigned)+' créditos pendientes de asignar.';
+ $('allocation').classList.toggle('calc-negative',!valid);
+ for(const t of tiers){$('sales'+t.price).textContent=valid?money.format(t.count*t.price):'—';$('profit'+t.price).textContent=cost!==null?money.format(t.price-cost)+' ganancia / crédito':'—';}
  const date=quote.date?new Date(quote.date).toLocaleString('es-PR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Puerto_Rico'}):'cotización anterior';
  const exact=mxn===quote.mxn&&usd===quote.usd;
  $('quoteStatus').textContent=editing?'Copia los pesos que recibe tu proveedor y el total a pagar en USD (incluidas las comisiones) desde Remitly. Después guarda.':(exact?'Cotización de referencia: ':'Estimación con cotización de referencia: ')+date+'. No es una tasa en vivo.';
