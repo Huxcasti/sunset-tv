@@ -56,7 +56,7 @@ button:disabled,fieldset:disabled{opacity:.55;cursor:not-allowed}fieldset:disabl
 <div class="simple-invest"><div class="metric">Inversión total en dólares</div><div id="calcInvest" class="number">—</div></div>
 <div><label for="creditQty">Créditos de una nueva compra (simulación)</label><input id="creditQty" type="number" min="1" step="1" inputmode="numeric" value="100"></div>
 </form></details><div class="tier-panel"><h2>Ventas por precio</h2><p class="muted">Indica cuántos créditos vendes a cada precio.</p>
-<div class="tier-row"><label for="qty15"><strong>$15</strong> <span>por crédito</span></label><input id="qty15" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 15 dólares"><div class="tier-total"><strong id="sales15">$0.00</strong><small id="profit15">—</small></div></div><div class="tier-row"><label for="qty20"><strong>$20</strong> <span>por crédito</span></label><input id="qty20" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 20 dólares"><div class="tier-total"><strong id="sales20">$0.00</strong><small id="profit20">—</small></div></div><div class="tier-row"><label for="qty25"><strong>$25</strong> <span>por crédito</span></label><input id="qty25" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 25 dólares"><div class="tier-total"><strong id="sales25">$0.00</strong><small id="profit25">—</small></div></div>
+<div class="tier-row"><label for="qty15"><strong>$15</strong> <span>por crédito</span></label><input id="qty15" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 15 dólares"><div class="tier-total"><strong id="sales15">$0.00</strong><small id="profit15">—</small></div></div><div class="tier-row"><label for="qty20"><strong>$20</strong> <span>por crédito</span></label><input id="qty20" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 20 dólares"><div class="tier-total"><strong id="sales20">$0.00</strong><small id="profit20">—</small></div></div><div class="tier-row"><label for="qty25"><strong>$25</strong> <span>por crédito</span></label><input id="qty25" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 25 dólares"><div class="tier-total"><strong id="sales25">$0.00</strong><small id="profit25">—</small></div></div><div class="tier-row"><label for="qty30"><strong>$30</strong> <span>por crédito</span></label><input id="qty30" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 30 dólares"><div class="tier-total"><strong id="sales30">$0.00</strong><small id="profit30">—</small></div></div>
 <p id="allocation" class="muted" role="status"></p></div>
 <div class="simple-results" aria-live="polite"><div class="line"><span>Costo por crédito</span><strong id="unitUsd">—</strong></div><div class="line"><span>Créditos de este cobro</span><strong id="assigned">0</strong></div><div class="line"><span>Disponibles después de este cobro</span><strong id="remaining">—</strong></div><div class="line"><span>Ingresos totales</span><strong id="calcSales">—</strong></div><div class="line"><span>Costo de créditos asignados</span><strong id="soldCost">—</strong></div><div class="line"><span>Saldo acumulado tras este cobro</span><strong id="cashBalance">—</strong></div>
 <div class="simple-profit"><div class="metric">Ganancia bruta de este cobro</div><div id="calcProfit" class="number green">—</div></div>
@@ -68,7 +68,7 @@ button:disabled,fieldset:disabled{opacity:.55;cursor:not-allowed}fieldset:disabl
 <div class="monthly-metrics"><div><span class="metric">Ingresos cobrados</span><div class="number" id="monthRevenue">$0.00</div></div><div><span class="metric">Costo de créditos vendidos</span><div class="number" id="monthCost">$0.00</div></div></div>
 <div class="simple-profit"><div class="metric">Ganancia bruta del mes</div><div class="number green" id="monthProfit">$0.00</div></div>
 <div class="line"><span>Créditos vendidos</span><strong id="monthQty">0</strong></div>
-<div class="line"><span>Ventas a $15 / $20 / $25</span><strong id="monthTiers">0 / 0 / 0</strong></div>
+<div class="line"><span>Ventas a $15 / $20 / $25 / $30</span><strong id="monthTiers">0 / 0 / 0 / 0</strong></div>
 <h2 style="margin-top:24px">Movimientos del mes</h2><div id="monthEntries"></div>
 <button id="printMonth" class="primary" type="button" style="margin-top:14px;width:100%">Descargar PDF mensual</button><button id="exportSales" type="button" style="margin-top:10px;width:100%">Exportar historial CSV</button>
 <p class="muted">Historial sin caducidad automática, guardado únicamente en este navegador. Descarga una copia de seguridad regularmente. No incluye otros gastos. Las ventas antiguas sin inversión vinculada siguen en el resumen mensual, pero no se atribuyen automáticamente a una compra. No hay sincronización ni acceso privado todavía.</p></div><div class="card monthly-card"><div class="eyebrow">Informes financieros</div><h2>Resumen anual</h2><label for="reportYear">Año</label><select id="reportYear"></select><div class="monthly-metrics"><div><span class="metric">Ingresos cobrados</span><div class="number" id="yearRevenue">—</div></div><div><span class="metric">Inversiones pagadas</span><div class="number" id="yearPurchases">—</div></div></div><div class="line"><span>Costo de créditos vendidos</span><strong id="yearCost">—</strong></div><div class="line"><span>Créditos vendidos</span><strong id="yearQty">—</strong></div><div class="line"><span>Flujo de efectivo (cobros − compras)</span><strong id="yearCash">—</strong></div><div class="simple-profit"><div class="metric">Ganancia bruta anual</div><div class="number green" id="yearProfit">—</div></div><div id="yearMonths" class="report-scroll"></div><button class="primary" id="printYear" type="button" style="width:100%;margin-top:14px">Descargar PDF anual</button><p class="muted">Los informes incluyen todos los movimientos registrados del período seleccionado y los cálculos. El archivo PDF se genera directamente en tu dispositivo, sin usar la impresión del navegador.</p></div>
@@ -100,7 +100,7 @@ function render(){
  const previousRevenue=b?history.filter(x=>x.batchId===b.id).reduce((sum,x)=>sum+totals(x).revenue,0):0;
  $('liveStock').textContent=b?String(validQty):'—';
  $('liveStockDetail').textContent=b?sold+' vendidos de '+originalQty+' comprados · '+money.format(cost)+' por crédito':'Selecciona una inversión registrada. Las cifras de la calculadora son una simulación.';
- const tiers=[15,20,25].map(price=>({price,count:read('qty'+price)}));
+ const tiers=[15,20,25,30].map(price=>({price,count:read('qty'+price)}));
  const validCounts=tiers.every(t=>Number.isSafeInteger(t.count)&&t.count>=0);
  const assigned=validCounts?tiers.reduce((sum,t)=>sum+t.count,0):null;
  const valid=validQty!==null&&assigned!==null&&Number.isSafeInteger(assigned)&&assigned<=validQty;
@@ -122,7 +122,7 @@ function render(){
 $('mxnTarget').value=quote.mxn.toFixed(2);$('usdSent').value=quote.usd.toFixed(2);
 $('calcForm').addEventListener('submit',e=>e.preventDefault());
 $('calcForm').addEventListener('input',e=>{if(e.target.id==='mxnTarget'||e.target.id==='usdSent'){direction=e.target.id==='mxnTarget'?'mxn':'usd';sync()}render()});
-[15,20,25].forEach(p=>$('qty'+p).addEventListener('input',render));
+[15,20,25,30].forEach(p=>$('qty'+p).addEventListener('input',render));
 $('editQuote').addEventListener('click',()=>{
  if(!editing){editing=true;$('editQuote').textContent='Guardar cotización';render();$('mxnTarget').focus();return}
  const mxn=read('mxnTarget'),usd=read('usdSent');
@@ -132,8 +132,9 @@ $('editQuote').addEventListener('click',()=>{
 });
 
 const historyKey='sunset-monthly-sales-v1';
+const normalizeSale=x=>({...x,counts:[...x.counts,...(x.counts.length===3?[0]:[])]});
 let history=[],historyReadable=true;
-try{const raw=localStorage.getItem(historyKey);if(raw!==null){const data=JSON.parse(raw);if(!Array.isArray(data)||!data.every(x=>x&&typeof x.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.counts)&&x.counts.length===3&&x.counts.every(n=>Number.isSafeInteger(n)&&n>=0)&&Number.isFinite(x.unit)&&x.unit>0))throw Error('Invalid history');history=data}}catch(e){historyReadable=false}
+try{const raw=localStorage.getItem(historyKey);if(raw!==null){const data=JSON.parse(raw);if(!Array.isArray(data)||!data.every(x=>x&&typeof x.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Array.isArray(x.counts)&&(x.counts.length===3||x.counts.length===4)&&x.counts.every(n=>Number.isSafeInteger(n)&&n>=0)&&Number.isFinite(x.unit)&&x.unit>0))throw Error('Invalid history');history=data.map(normalizeSale)}}catch(e){historyReadable=false}
 const todayPR=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Puerto_Rico',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
 const datePart=type=>todayPR.find(p=>p.type===type).value;
 const today=datePart('year')+'-'+datePart('month')+'-'+datePart('day');
@@ -163,7 +164,7 @@ $('saleBatch').addEventListener('change',()=>{saleBatchInfo();$('batchFilter').v
 $('deletePurchase').onclick=()=>{const b=findBatch($('batchFilter').value);if(!b||!historyReadable||batchSold(b)>0)return;if(confirm('¿Eliminar esta inversión sin cobros vinculados?')&&persistPurchases(purchases.filter(x=>x.id!==b.id)))refreshBatches()};
 $('exportPurchases').onclick=()=>{if(!purchasesReadable)return;const lines=['ID,Fecha,Inversion USD,Creditos',...purchases.map(x=>[x.id,x.date,x.usd.toFixed(2),x.qty].join(','))];downloadCsv(lines,'sunset-tv-inversiones.csv')};
 function downloadCsv(lines,name){const url=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-const totals=x=>{const qty=x.counts.reduce((a,b)=>a+b,0);const revenue=x.counts.reduce((a,b,i)=>a+b*[15,20,25][i],0);const cost=qty*x.unit;return {qty,revenue,cost,profit:revenue-cost}};
+const totals=x=>{const qty=x.counts.reduce((a,b)=>a+b,0);const revenue=x.counts.reduce((a,b,i)=>a+b*[15,20,25,30][i],0);const cost=qty*x.unit;return {qty,revenue,cost,profit:revenue-cost}};
 let saleToastTimer;
 function saleFeedback(message,success=false,detail=''){
  const status=$('saveStatus');
@@ -177,7 +178,7 @@ function persist(next){if(!historyReadable){saleFeedback('No se puede leer el hi
 function renderMonth(){
  const month=$('monthFilter').value;
  const records=history.filter(x=>x.date.slice(0,7)===month).sort((a,b)=>b.date.localeCompare(a.date));
- const t=records.reduce((a,x)=>{const v=totals(x);a.qty+=v.qty;a.revenue+=v.revenue;a.cost+=v.cost;x.counts.forEach((n,i)=>a.counts[i]+=n);return a},{qty:0,revenue:0,cost:0,counts:[0,0,0]});
+ const t=records.reduce((a,x)=>{const v=totals(x);a.qty+=v.qty;a.revenue+=v.revenue;a.cost+=v.cost;x.counts.forEach((n,i)=>a.counts[i]+=n);return a},{qty:0,revenue:0,cost:0,counts:[0,0,0,0]});
  $('monthRevenue').textContent=money.format(t.revenue);$('monthCost').textContent=money.format(t.cost);$('monthProfit').textContent=money.format(t.revenue-t.cost);$('monthProfit').classList.toggle('calc-negative',t.revenue<t.cost);$('monthQty').textContent=String(t.qty);$('monthTiers').textContent=t.counts.join(' / ');
  const list=$('monthEntries');list.replaceChildren();
  if(!records.length){const p=document.createElement('p');p.className='muted';p.textContent=historyReadable?'No hay ventas registradas en este mes.':'No se pudo leer el historial.';list.append(p)}
@@ -185,7 +186,7 @@ function renderMonth(){
 }
 $('monthFilter').addEventListener('change',renderMonth);
 $('saveSales').addEventListener('click',()=>{
- const date=$('saleDate').value,b=findBatch($('saleBatch').value),counts=[15,20,25].map(p=>read('qty'+p));
+ const date=$('saleDate').value,b=findBatch($('saleBatch').value),counts=[15,20,25,30].map(p=>read('qty'+p));
  const count=counts.reduce((a,b)=>a+(b??0),0);
  if(!b||!purchasesReadable||!historyReadable||!date||!$('saleDate').validity.valid||date<b.date||date>today||!counts.every(n=>Number.isSafeInteger(n)&&n>=0)||!Number.isSafeInteger(count)||count<=0||count>b.qty-batchSold(b)||!$('confirmSale').checked){saleFeedback('No se guardó la venta. Selecciona una inversión, verifica la fecha y los créditos disponibles y confirma el cobro.');return}
  const entry={id:newId(),date,counts,unit:b.usd/b.qty,batchId:b.id,customer:$('saleCustomer').value.trim()};
@@ -193,12 +194,12 @@ $('saveSales').addEventListener('click',()=>{
  if(!persist([...history,entry]))return;
  const receipt=totals(entry),left=b.qty-batchSold(b),detail=money.format(receipt.revenue)+' · '+receipt.qty+' crédito(s) vendido(s) · '+left+' disponibles';
  saleFeedback('¡Venta guardada con éxito!\n'+detail,true,detail);
- $('monthFilter').value=date.slice(0,7);[15,20,25].forEach(p=>$('qty'+p).value='0');$('confirmSale').checked=false;$('saleCustomer').value='';render();renderMonth();refreshBatches();$('batchFilter').value=b.id;renderBatch();
+ $('monthFilter').value=date.slice(0,7);[15,20,25,30].forEach(p=>$('qty'+p).value='0');$('confirmSale').checked=false;$('saleCustomer').value='';render();renderMonth();refreshBatches();$('batchFilter').value=b.id;renderBatch();
 });
 const csvText=v=>'"'+(/^[=+\-@\t\r]/.test(v)?"'"+v:v).replace(/"/g,'""')+'"';
 $('exportSales').addEventListener('click',()=>{
  if(!historyReadable){saleFeedback('Historial no disponible.');return}
- const lines=['Fecha,Creditos a 15,Creditos a 20,Creditos a 25,Costo unitario USD,Ingresos USD,Costo vendido USD,Ganancia bruta USD,ID inversion,Cliente o referencia',...history.map(x=>{const t=totals(x);return [x.date,...x.counts,x.unit.toFixed(8),t.revenue.toFixed(2),t.cost.toFixed(2),t.profit.toFixed(2),x.batchId||'',csvText(x.customer||'')].join(',')})];
+ const lines=['Fecha,Creditos a 15,Creditos a 20,Creditos a 25,Creditos a 30,Costo unitario USD,Ingresos USD,Costo vendido USD,Ganancia bruta USD,ID inversion,Cliente o referencia',...history.map(x=>{const t=totals(x);return [x.date,...x.counts,x.unit.toFixed(8),t.revenue.toFixed(2),t.cost.toFixed(2),t.profit.toFixed(2),x.batchId||'',csvText(x.customer||'')].join(',')})];
  const url=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='sunset-tv-ventas.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
@@ -208,7 +209,7 @@ const monthName=m=>new Intl.DateTimeFormat('es-PR',{month:'long',year:'numeric',
 const periodData=prefix=>{
  const sales=history.filter(x=>x.date.startsWith(prefix)&&x.date<=today).sort((a,b)=>a.date.localeCompare(b.date));
  const buys=purchases.filter(x=>x.date.startsWith(prefix)&&x.date<=today).sort((a,b)=>a.date.localeCompare(b.date));
- const a=sales.reduce((a,x)=>{const t=totals(x);a.qty+=t.qty;a.revenue+=t.revenue;a.cost+=t.cost;x.counts.forEach((n,i)=>a.counts[i]+=n);return a},{qty:0,revenue:0,cost:0,counts:[0,0,0]});
+ const a=sales.reduce((a,x)=>{const t=totals(x);a.qty+=t.qty;a.revenue+=t.revenue;a.cost+=t.cost;x.counts.forEach((n,i)=>a.counts[i]+=n);return a},{qty:0,revenue:0,cost:0,counts:[0,0,0,0]});
  const invested=buys.reduce((v,b)=>v+b.usd,0);
  return {...a,sales,buys,invested,bought:buys.reduce((v,b)=>v+b.qty,0),profit:a.revenue-a.cost,cash:a.revenue-invested};
 };
@@ -276,9 +277,9 @@ function printPeriod(prefix){
  const cards=[{label:'Ingresos cobrados',value:money.format(p.revenue),accent:'#49c5df'},{label:'Inversiones pagadas',value:money.format(p.invested),accent:'#ed91e4'},{label:'Ganancia bruta',value:money.format(p.profit),accent:'#8c55c8',color:p.profit>=0?'#127753':'#a52750'},{label:'Flujo de efectivo',value:money.format(p.cash),accent:'#ffa673',color:p.cash>=0?'#127753':'#a52750'},{label:'Créditos comprados / vendidos',value:p.bought+' / '+p.qty},{label:'Costo de créditos vendidos',value:money.format(p.cost)}];
  const tables=[];
  if(annual)tables.push({title:'Desglose mensual',headers:yearHeaders,rows:yearRows(prefix).map(row=>[row[0].replace(' de '+prefix,'').replace(' '+prefix,''),...row.slice(1)]),widths:[.16,.09,.15,.15,.15,.15,.15]});
- tables.push({title:'Ventas por precio',headers:['Precio','Créditos','Ingresos'],rows:[15,20,25].map((v,i)=>[money.format(v),p.counts[i],money.format(v*p.counts[i])]),widths:[.32,.28,.4]},
+ tables.push({title:'Ventas por precio',headers:['Precio','Créditos','Ingresos'],rows:[15,20,25,30].map((v,i)=>[money.format(v),p.counts[i],money.format(v*p.counts[i])]),widths:[.32,.28,.4]},
  {title:'Inversiones pagadas',headers:['Fecha','Créditos','Total USD','Costo unitario'],rows:p.buys.map(b=>[b.date,b.qty,money.format(b.usd),money.format(b.usd/b.qty)]),widths:[.3,.18,.26,.26]},
- {title:'Cobros registrados',headers:['Fecha / referencia','Compra','Créd. 15/20/25','Cobro','Costo','Ganancia'],rows:p.sales.map(x=>{const t=totals(x),b=findBatch(x.batchId);return [x.date+(x.customer?' / '+x.customer:''),b?b.date:'Sin vínculo',x.counts.join('/'),money.format(t.revenue),money.format(t.cost),money.format(t.profit)]}),widths:[.29,.16,.13,.14,.14,.14]},
+ {title:'Cobros registrados',headers:['Fecha / referencia','Compra','Créd. 15/20/25/30','Cobro','Costo','Ganancia'],rows:p.sales.map(x=>{const t=totals(x),b=findBatch(x.batchId);return [x.date+(x.customer?' / '+x.customer:''),b?b.date:'Sin vínculo',x.counts.join('/'),money.format(t.revenue),money.format(t.cost),money.format(t.profit)]}),widths:[.29,.16,.13,.14,.14,.14]},
  {title:'Inventario al cierre del período',headers:['Compra','Comprados','Vendidos','Disponibles','Costo restante'],rows:batches,widths:[.24,.17,.17,.17,.25]});
  const bytes=makeSunsetPDF({title:(annual?'Informe anual · ':'Informe mensual · ')+(annual?prefix:monthName(prefix)),generated:today,cards,tables,explanation:'Ganancia bruta = ingresos cobrados menos costo de los créditos vendidos. Flujo de efectivo = ingresos cobrados menos inversiones pagadas durante el período. No incluye otros gastos ni impuestos.',note:'Solo movimientos registrados hasta '+today+'. Los cobros sin vínculo se incluyen en ingresos y costos, pero no se descuentan de un lote. Los redondeos pueden causar diferencias de un centavo.'});
  const filename='sunset-tv-informe-'+(annual?'anual-':'mensual-')+prefix+'.pdf';
@@ -304,14 +305,14 @@ $('backupAll').onclick=()=>{
 };
 const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d&&d<=today;
 const validBuy=b=>b&&typeof b.id==='string'&&b.id.length>0&&validDate(b.date)&&Number.isFinite(b.usd)&&b.usd>0&&Number.isSafeInteger(b.qty)&&b.qty>0;
-const validSale=x=>x&&typeof x.id==='string'&&x.id.length>0&&validDate(x.date)&&Array.isArray(x.counts)&&x.counts.length===3&&x.counts.every(n=>Number.isSafeInteger(n)&&n>=0)&&Number.isSafeInteger(x.counts.reduce((a,b)=>a+b,0))&&x.counts.some(n=>n>0)&&Number.isFinite(x.unit)&&x.unit>0&&(x.batchId===undefined||typeof x.batchId==='string')&&(x.customer===undefined||typeof x.customer==='string');
+const validSale=x=>x&&typeof x.id==='string'&&x.id.length>0&&validDate(x.date)&&Array.isArray(x.counts)&&(x.counts.length===3||x.counts.length===4)&&x.counts.every(n=>Number.isSafeInteger(n)&&n>=0)&&Number.isSafeInteger(x.counts.reduce((a,b)=>a+b,0))&&x.counts.some(n=>n>0)&&Number.isFinite(x.unit)&&x.unit>0&&(x.batchId===undefined||typeof x.batchId==='string')&&(x.customer===undefined||typeof x.customer==='string');
 function mergeRecords(old,incoming){const map=new Map(old.map(x=>[x.id,x]));for(const x of incoming){if(map.has(x.id)){const v=map.get(x.id);const keys=[...new Set([...Object.keys(v),...Object.keys(x)])];if(keys.some(k=>JSON.stringify(v[k])!==JSON.stringify(x[k])))throw Error('Hay registros con el mismo identificador y datos diferentes. No se sobrescribieron.')}else map.set(x.id,x)}return [...map.values()]}
 $('restoreAll').onclick=async()=>{
  const file=$('restoreFile').files[0],status=$('reportStatus');
  if(!file||!reportReady()){status.textContent='Selecciona una copia válida. Si el historial local está dañado, exporta o conserva los datos antes de continuar.';return}
  try{
  const data=JSON.parse(await file.text());if(data.format!=='sunset-tv-backup'||data.version!==1||!Array.isArray(data.history)||!Array.isArray(data.purchases)||!data.history.every(validSale)||!data.purchases.every(validBuy))throw Error('Formato de copia no válido.');
- const nextH=mergeRecords(history,data.history),nextP=mergeRecords(purchases,data.purchases);
+ const nextH=mergeRecords(history,data.history.map(normalizeSale)),nextP=mergeRecords(purchases,data.purchases);
  for(const x of nextH){if(!x.batchId)continue;const b=nextP.find(z=>z.id===x.batchId);if(!b||x.date<b.date||Math.abs(x.unit-b.usd/b.qty)>0.00000001)throw Error('La copia tiene cobros sin compra válida o con costo incorrecto.')}
  for(const b of nextP){const sold=nextH.filter(x=>x.batchId===b.id).reduce((a,x)=>a+totals(x).qty,0);if(sold>b.qty)throw Error('La copia supera los créditos disponibles de una compra.')}
  if(!confirm('Combinar '+(nextH.length-history.length)+' cobros y '+(nextP.length-purchases.length)+' compras nuevas con tus registros actuales?'))return;
