@@ -167,8 +167,8 @@ const totals=x=>{const qty=x.counts.reduce((a,b)=>a+b,0);const revenue=x.counts.
 let saleToastTimer;
 function saleFeedback(message,success=false,detail=''){
  const status=$('saveStatus');
- status.classList.remove('hide');status.classList.toggle('error',!success);
- status.textContent=message;
+ status.classList.toggle('hide',success);status.classList.toggle('error',!success);
+ status.textContent=success?'':message;
  if(success){$('saleToastDetail').textContent=detail;$('saleToast').classList.remove('hide');clearTimeout(saleToastTimer);saleToastTimer=setTimeout(()=>$('saleToast').classList.add('hide'),6500)}
  else {$('saleToast').classList.add('hide');clearTimeout(saleToastTimer)}
 }
