@@ -43,7 +43,7 @@ button:disabled,fieldset:disabled{opacity:.55;cursor:not-allowed}fieldset:disabl
 .sale-feedback{margin-top:12px;padding:13px 15px;border-radius:12px;border:1px solid #6ddbb05e;background:#152c29;color:#aff1d2;font-size:14px;line-height:1.5;white-space:pre-line}.sale-feedback.error{border-color:#ff9baf66;background:#351e2d;color:#ffc1cd}.sale-toast{position:fixed;z-index:50;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(420px,calc(100% - 28px));display:flex;gap:12px;align-items:center;padding:15px 13px;background:#142e29;border:1px solid #73d8aa;border-radius:16px;box-shadow:0 8px 35px #0008;color:#e0fff0}.sale-toast-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#8ae2b4;color:#133a2b;font-size:23px;font-weight:800}.sale-toast>div{flex:1;min-width:0}.sale-toast strong{display:block;font-size:16px}.sale-toast #saleToastDetail{display:block;font-size:13px;color:#b8e9ce;margin-top:4px}.sale-toast button{padding:5px 10px;color:#e0fff0;background:transparent;font-size:23px;line-height:1}.sale-toast button:focus-visible{outline-color:#8ae2b4}@media print{.sale-toast{display:none!important}}
 </style></head><body>
 <header><div class="brand">Sunset TV</div><nav id="privateNav" class="hide" aria-label="Áreas de Sunset TV"><button id="adminBtn" class="hide" disabled type="button">Administración</button><button id="clientBtn" class="hide" disabled type="button">Clientes</button></nav></header>
-<main><section class="card" id="cloudAccess" style="margin-bottom:16px"><h2>Acceso privado · Sunset TV</h2><p id="cloudNotice" class="muted" role="status">Inicia sesión para acceder a tu cuenta de Sunset TV.</p><form id="cloudLogin"><label for="cloudEmail">Correo electrónico</label><input id="cloudEmail" type="email" autocomplete="username" required><label for="cloudPassword">Contraseña</label><input id="cloudPassword" type="password" autocomplete="current-password" required><button class="primary" type="submit">Iniciar sesión</button></form><button id="cloudLogout" class="hide" type="button">Cerrar sesión</button></section>
+<main><section class="card" id="cloudAccess" style="margin-bottom:16px"><h2>Acceso privado · Sunset TV</h2><p id="cloudNotice" class="muted" role="status">Inicia sesión para acceder a tu cuenta de Sunset TV.</p><form id="cloudLogin"><label for="cloudEmail">Correo electrónico</label><input id="cloudEmail" type="email" autocomplete="username" required><label for="cloudPassword">Contraseña</label><input id="cloudPassword" type="password" autocomplete="current-password" required><button class="primary" type="submit">Iniciar sesión</button><button id="forgotPassword" type="button" style="background:transparent;color:#80e9ff">¿Olvidaste tu contraseña?</button></form><form id="recoveryRequest" class="hide"><label for="recoveryEmail">Correo electrónico de tu cuenta</label><input id="recoveryEmail" type="email" autocomplete="email" required><button class="primary" type="submit">Enviar enlace de recuperación</button><button id="recoveryBack" type="button">Volver a iniciar sesión</button></form><form id="recoveryChange" class="hide"><label for="newPassword">Nueva contraseña (mínimo 8 caracteres)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required><label for="confirmPassword">Confirmar nueva contraseña</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required><button class="primary" type="submit">Guardar nueva contraseña</button><button id="recoveryCancel" type="button">Cancelar</button></form><button id="cloudLogout" class="hide" type="button">Cerrar sesión</button></section>
 <section id="admin" class="hide"><section id="cloudAdmin" class="card hide" style="margin-bottom:16px"><div class="eyebrow">Base de datos privada</div><h2>Sincronización financiera</h2><p id="cloudSyncStatus" class="muted" role="status"></p><p class="muted">Selecciona cómo sincronizar por primera vez. Guarda una copia de seguridad antes de reemplazar registros. Después de sincronizar, los nuevos cambios se guardan automáticamente en la nube mientras la sesión esté activa. Usa un dispositivo privado.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" id="cloudMerge">Combinar registros</button><button type="button" id="cloudUpload">Subir datos locales</button><button type="button" id="cloudDownload">Descargar datos de la nube</button></div><hr style="border:0;border-top:1px solid #534469;margin:22px 0"><h2>Clientes y suscripciones</h2><p id="cloudCustomerStatus" class="muted" role="status"></p><form id="cloudCustomerForm"><label>Nombre del cliente<input id="cloudName" required maxlength="200"></label><label>Correo (opcional)<input id="cloudClientEmail" type="email"></label><label>Teléfono (opcional)<input id="cloudPhone" type="tel"></label><button type="submit" class="primary">Registrar cliente</button></form><label>Seleccionar cliente<select id="cloudCustomerSelect"><option value="">Seleccionar</option></select></label><p class="muted">Vincula el identificador de un usuario creado en Authentication para permitirle entrar a su portal.</p><form id="cloudLinkForm"><label>ID de usuario de Authentication<input id="cloudUserId" placeholder="UUID del usuario" required></label><button type="submit">Vincular cuenta del cliente</button></form><form id="cloudSubForm"><label>Fecha de inicio<input id="cloudStart" type="date" required></label><label>Vencimiento<input id="cloudExpiry" type="date" required></label><label>Precio USD<input id="cloudPrice" type="number" min="0" step=".01" required></label><button type="submit" class="primary">Registrar suscripción</button></form><form id="cloudPaymentForm"><label>Importe cobrado USD<input id="cloudAmount" type="number" min=".01" step=".01" required></label><label>Fecha de pago<input id="cloudPaidDate" type="date" required></label><label>Método de pago<input id="cloudMethod" maxlength="100"></label><label>Referencia (opcional)<input id="cloudPaymentRef" maxlength="200"></label><button type="submit">Registrar pago recibido</button></form><div id="cloudCustomerDetails" style="margin-top:16px"></div></section><div class="card credit-calc" id="creditCalc">
 <div class="eyebrow">Sunset TV · Finanzas</div><h1>Control de créditos</h1><div class="simple-invest" aria-live="polite"><div class="metric">Créditos disponibles de la inversión seleccionada</div><div id="liveStock" class="number green">—</div><p id="liveStockDetail" class="muted" style="margin:6px 0 0">Selecciona una inversión registrada.</p></div><label for="saleBatch">Inversión de origen</label><select id="saleBatch"></select><p id="saleBatchInfo" class="muted"></p><details id="quoteDetails"><summary style="cursor:pointer;color:#c5b0f5">Conversor y simulación de una nueva compra</summary>
 <form id="calcForm" autocomplete="off">
@@ -341,6 +341,61 @@ async function request(path,method='GET',body,extra={}){
 }
 const api=(path,method='GET',body,extra={})=>request('/rest/v1/'+path,method,body,extra);
 const ensureAdmin=()=>{if(!session||!adminMode)throw Error('Inicia sesión como administrador.')};
+const recoveryRedirect='https://huxcasti.github.io/sunset-tv/';
+let recoveryToken=null;
+function authForm(mode,message){
+ for(const [id,type] of [['cloudLogin','login'],['recoveryRequest','request'],['recoveryChange','change']])$(id).classList.toggle('hide',type!==mode);
+ status('cloudNotice',message);
+}
+$('forgotPassword').onclick=()=>{
+ $('recoveryEmail').value=$('cloudEmail').value.trim();
+ $('cloudPassword').value='';
+ authForm('request','Escribe tu correo para recibir un enlace seguro de recuperación.');
+ $('recoveryEmail').focus();
+};
+$('recoveryBack').onclick=()=>authForm('login','Inicia sesión para acceder a tu cuenta de Sunset TV.');
+$('recoveryRequest').onsubmit=async e=>{
+ e.preventDefault();const btn=$('recoveryRequest').querySelector('button');btn.disabled=true;
+ try{
+  await request('/auth/v1/recover?redirect_to='+encodeURIComponent(recoveryRedirect),'POST',{email:$('recoveryEmail').value.trim()});
+  authForm('request','Si la cuenta existe y puede recibir correo, revisa tu bandeja de entrada y spam. Abre el enlace para cambiar la contraseña.');
+ }catch(err){status('cloudNotice','No se pudo solicitar la recuperación. '+errorMessage(err))}
+ finally{btn.disabled=false}
+};
+$('recoveryCancel').onclick=()=>{recoveryToken=null;$('recoveryChange').reset();authForm('login','Recuperación cancelada. Inicia sesión o solicita otro enlace.')};
+$('recoveryChange').onsubmit=async e=>{
+ e.preventDefault();if(!recoveryToken){authForm('request','Solicita otro enlace de recuperación.');return}
+ const btn=$('recoveryChange').querySelector('button'),password=$('newPassword').value;
+ if(password.length<8||password!==$('confirmPassword').value){status('cloudNotice','Las contraseñas deben coincidir y tener al menos 8 caracteres.');return}
+ btn.disabled=true;
+ try{
+  const token=recoveryToken;
+  await request('/auth/v1/user','PUT',{password},{Authorization:'Bearer '+token});
+  recoveryToken=null;$('recoveryChange').reset();$('cloudLogin').reset();
+  try{await request('/auth/v1/logout?scope=global','POST',undefined,{Authorization:'Bearer '+token})}catch(e){}
+  authForm('login','Contraseña actualizada. Inicia sesión con tu nueva contraseña.');
+ }catch(err){status('cloudNotice','No se pudo cambiar la contraseña. '+errorMessage(err)+' Si el enlace venció, solicita otro.')}
+ finally{btn.disabled=false}
+};
+async function handleRecovery(){
+ const hash=new URLSearchParams(location.hash.slice(1)),query=new URLSearchParams(location.search);
+ const isRecovery=hash.get('type')==='recovery';
+ const failed=hash.has('error')||hash.has('error_code')||query.has('error')||query.has('error_code');
+ if(!isRecovery&&!failed)return;
+ const token=isRecovery?hash.get('access_token'):null;
+ // Remove sensitive fragments before presenting the form. Never persist recovery tokens.
+ window.history.replaceState(null,'',location.pathname);
+ view(null);
+ if(failed||!token){authForm('request','El enlace no es válido o ha vencido. Solicita uno nuevo.');return}
+ authForm(null,'Verificando enlace de recuperación...');
+ try{
+  const user=await request('/auth/v1/user','GET',undefined,{Authorization:'Bearer '+token});
+  if(!user?.id)throw Error('Enlace inválido.');
+  recoveryToken=token;
+  authForm('change','Crea una nueva contraseña para tu cuenta.');
+ }catch(e){recoveryToken=null;authForm('request','El enlace no es válido o ha vencido. Solicita uno nuevo.')}
+}
+
 function dateVal(id){return $(id).value}
 function syncStatus(msg){status('cloudSyncStatus',msg)}
 function clearClient(){
@@ -478,5 +533,6 @@ $('cloudLogout').onclick=async()=>{
  $('cloudAdmin').classList.add('hide');$('cloudLogout').classList.add('hide');$('cloudLogin').classList.remove('hide');
  view(null);status('cloudNotice','Sesión cerrada. Inicia sesión para acceder a tu cuenta.');setBusy(false)}
 };
+handleRecovery();
 })();
 </script></body></html>
