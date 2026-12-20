@@ -89,6 +89,21 @@ header:has(> #privateNav.admin-mode) > .brand{text-align:center;transform-origin
  header:has(> #cloudLogout:not(.hide)) > .brand{top:12px}
 }
 @media screen and (max-width:360px) and (min-height:501px){header:has(> #cloudLogout:not(.hide)) > .brand{top:36px}}
+/* Reuse the original login sunset in the authenticated header. */
+@media screen{
+ header:has(> #cloudLogout:not(.hide)){padding-top:100px;padding-bottom:16px}
+ header:has(> #cloudLogout:not(.hide))::before{content:"";position:absolute;pointer-events:none;left:50%;top:8px;transform:translateX(-50%);width:min(84vw,340px);height:84px;background:center bottom / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20110%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sun%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffc47e%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23ff72b6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a66aff%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22glow%22%20x%3D%22-60%25%22%20y%3D%22-70%25%22%20width%3D%22220%25%22%20height%3D%22240%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%223%22%2F%3E%3C%2Ffilter%3E%3CclipPath%20id%3D%22disc%22%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2248%22%20r%3D%2233%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M20%2070H104L125%2049M340%2070H256L235%2049M48%2082H119M312%2082H241%22%20stroke%3D%22%2361e6ff%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M91%2018l12%2012m154%200%2012-12M180%203v5%22%20stroke%3D%22%23f188ff%22%20opacity%3D%22.55%22%2F%3E%3Cg%20stroke%3D%22%23eb8aff%22%20opacity%3D%22.6%22%20filter%3D%22url(%23glow)%22%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2248%22%20r%3D%2233%22%2F%3E%3Cpath%20d%3D%22M115%2089H245%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20clip-path%3D%22url(%23disc)%22%20fill%3D%22url(%23sun)%22%3E%3Cpath%20d%3D%22M145%2014h70v44h-70zM145%2062h70v5h-70zM145%2071h70v4h-70zM145%2079h70v3h-70z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M115%2089H245%22%20fill%3D%22none%22%20stroke%3D%22%23ed8cff%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.6%22%2F%3E%3Cg%20fill%3D%22%23b6f3ff%22%20opacity%3D%22.7%22%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2229%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%22298%22%20cy%3D%2222%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%2212%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22235%22%20cy%3D%229%22%20r%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");opacity:.88;filter:drop-shadow(0 0 8px #db6dff55);animation:loginSunShimmer 6s ease-in-out infinite}
+ header:has(> #cloudLogout:not(.hide)) > .brand{top:0}
+}
+@media screen and (max-width:700px){
+ header:has(> #cloudLogout:not(.hide)){padding-top:96px;padding-bottom:12px}
+ header:has(> #cloudLogout:not(.hide))::before{height:80px;top:8px}
+}
+@media screen and (max-height:500px){
+ header:has(> #cloudLogout:not(.hide)){padding-top:66px;padding-bottom:12px}
+ header:has(> #cloudLogout:not(.hide))::before{height:54px;top:6px}
+}
+@media(prefers-reduced-motion:reduce){header:has(> #cloudLogout:not(.hide))::before{animation:none}}
 /* Sunset TV neon logout control. */
 #cloudLogout{
  display:inline-flex;align-items:center;justify-content:center;gap:5px;
