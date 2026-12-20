@@ -131,6 +131,9 @@ header:has(> #privateNav.admin-mode) > .brand{text-align:center;transform-origin
 
 /* Collapsible dashboard areas */
 #admin .folder-grid{display:grid;gap:12px;min-width:0}
+/* Give the authenticated dashboard breathing room below the wordmark. */
+@media screen{#admin .folder-grid{padding-top:clamp(24px,5svh,40px)}}
+@media screen and (max-height:500px){#admin .folder-grid{padding-top:16px}}
 #admin .sunset-folder{min-width:0;border:1px solid var(--edge);border-radius:16px;background:linear-gradient(125deg,#211936,#15162b);box-shadow:0 8px 24px #0003}
 #admin .sunset-folder>summary{display:flex;gap:12px;align-items:center;list-style:none;cursor:pointer;padding:16px;min-height:76px;border-radius:16px;min-width:0}
 #admin .sunset-folder>summary::-webkit-details-marker{display:none}
