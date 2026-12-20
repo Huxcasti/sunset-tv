@@ -498,6 +498,22 @@ function fingerprint(data){
  const byId=(a,b)=>a.id.localeCompare(b.id);
  return JSON.stringify(canonical({history:[...data.history].sort(byId),purchases:[...data.purchases].sort(byId),quote:data.quote}));
 }
+// One-time repair for the known revision-24 duplicate: accept only the exact
+// local subset with a single one-credit deletion and unchanged investments.
+function knownDuplicateRepair(remote,r,local){
+ if(Number(remote.revision)!==24||r.history.length!==29||local.history.length!==28||r.purchases.length!==1||r.purchases[0].qty!==100)return false;
+ const order=(a,b)=>a.id.localeCompare(b.id);
+ const same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
+ if(!same([...r.purchases].sort(order),[...local.purchases].sort(order)))return false;
+ if(!same(r.quote,local.quote))return false;
+ const batch=r.purchases[0].id;
+ if(!r.history.every(x=>x.batchId===batch&&x.counts.reduce((a,n)=>a+n,0)===1))return false;
+ const localIds=new Set(local.history.map(x=>x.id));
+ const missing=r.history.filter(x=>!localIds.has(x.id));
+ if(missing.length!==1)return false;
+ const retained=r.history.filter(x=>localIds.has(x.id));
+ return same([...retained].sort(order),[...local.history].sort(order));
+}
 const baselineKey=()=> 'sunset-finance-baseline-v1:'+session.user.id;
 function rememberBaseline(data){try{localStorage.setItem(baselineKey(),fingerprint(data))}catch(e){}}
 function setBusy(v){busy=v;$('cloudLogout').disabled=v;}
@@ -512,6 +528,7 @@ async function startAutoSync(){
   if(localSig===remoteSig){rememberBaseline(r)}
   else if(baseline!==null&&localSig===baseline){applyLocal(r);rememberBaseline(r)}
   else if(baseline!==null&&remoteSig===baseline){await writeState(local,remote.revision)}
+  else if(knownDuplicateRepair(remote,r,local)){await writeState(local,remote.revision)}
   else if(baseline===null&&newDevice&&!local.history.length&&!local.purchases.length&&!local.quote.date){applyLocal(r);rememberBaseline(r)}
   else if(baseline===null&&Number(remote.revision)===0&&!r.history.length&&!r.purchases.length&&!r.quote.date){await writeState(local,remote.revision)}
   else throw Error('Los datos locales y los de la nube son diferentes. Se conservaron ambos sin combinar ni reemplazar registros.');
@@ -519,8 +536,11 @@ async function startAutoSync(){
  }catch(e){syncStatus('Guardado en la nube no disponible.');}
  finally{setBusy(false)}
 }
-function schedule(){
- if(!adminMode||!auto)return;dirty=true;clearTimeout(timer);timer=setTimeout(flush,350);
+function schedule(immediate=false){
+ if(!adminMode)return;dirty=true;clearTimeout(timer);
+ if(!auto){syncStatus('Guardado en la nube no disponible.');return}
+ if(immediate&&!busy){void flush();return}
+ timer=setTimeout(flush,350);
 }
 async function flush(){
  if(!auto||!dirty||!adminMode)return;
@@ -531,8 +551,8 @@ async function flush(){
  finally{setBusy(false);if(dirty&&auto)timer=setTimeout(flush,350)}
 }
 const oldPersist=persist,oldPurchases=persistPurchases;
-persist=function(next){const ok=oldPersist(next);if(ok)schedule();return ok};
-persistPurchases=function(next){const ok=oldPurchases(next);if(ok)schedule();return ok};
+persist=function(next){const ids=new Set(next.map(x=>x.id));const deleted=history.some(x=>!ids.has(x.id));const ok=oldPersist(next);if(ok)schedule(deleted);return ok};
+persistPurchases=function(next){const ids=new Set(next.map(x=>x.id));const deleted=purchases.some(x=>!ids.has(x.id));const ok=oldPurchases(next);if(ok)schedule(deleted);return ok};
 $('editQuote').addEventListener('click',()=>{if(!editing)schedule()});
 const oldRestore=$('restoreAll').onclick;$('restoreAll').onclick=async function(){await oldRestore();schedule()};
 let customers=[];
@@ -586,6 +606,7 @@ $('cloudLogin').onsubmit=async e=>{
  }catch(err){if(session?.access_token&&session.user){if(adminMode)syncStatus(errorMessage(err));else status('clientStatus',errorMessage(err))}else status('cloudNotice',errorMessage(err));}finally{btn.disabled=false}
 };
 $('cloudLogout').onclick=async()=>{
+ if(dirty&&auto&&!busy){clearTimeout(timer);await flush()}
  if(dirty&&!confirm('Hay cambios sin confirmar en la nube. Permanecerán en este navegador. ¿Cerrar sesión?'))return;
  signingOut=true;view(null);auto=false;dirty=false;clearTimeout(timer);setBusy(true);
  try{if(session)await request('/auth/v1/logout','POST')}catch(e){}finally{
