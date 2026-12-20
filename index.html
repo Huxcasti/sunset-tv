@@ -82,9 +82,9 @@ header:has(> #privateNav:not(.hide) > #adminBtn:not(.hide)) > .brand{text-align:
 <p id="quoteStatus" class="muted" role="status"></p>
 <div class="simple-invest"><div class="metric">Inversión total en dólares</div><div id="calcInvest" class="number">—</div></div>
 <div><label for="creditQty">Créditos de una nueva compra (simulación)</label><input id="creditQty" type="number" min="1" step="1" inputmode="numeric" value="100"></div>
-</form></details><div class="tier-panel"><h2>Ventas por precio</h2><p class="muted">Indica cuántos créditos vendes a cada precio.</p>
+</form></details><div class="tier-panel"><h2>Ventas por precio</h2><p class="muted">Indica cuántos créditos vendes a cada precio. En Otro, escribe el importe recibido por un crédito.</p>
 <div class="tier-row"><label for="qty15"><strong>$15</strong> <span>por crédito</span></label><input id="qty15" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 15 dólares"><div class="tier-total"><strong id="sales15">$0.00</strong><small id="profit15">—</small></div></div><div class="tier-row"><label for="qty20"><strong>$20</strong> <span>por crédito</span></label><input id="qty20" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 20 dólares"><div class="tier-total"><strong id="sales20">$0.00</strong><small id="profit20">—</small></div></div><div class="tier-row"><label for="qty25"><strong>$25</strong> <span>por crédito</span></label><input id="qty25" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 25 dólares"><div class="tier-total"><strong id="sales25">$0.00</strong><small id="profit25">—</small></div></div><div class="tier-row"><label for="qty30"><strong>$30</strong> <span>por crédito</span></label><input id="qty30" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a 30 dólares"><div class="tier-total"><strong id="sales30">$0.00</strong><small id="profit30">—</small></div></div>
-<div class="tier-row"><div><label for="otherPrice"><strong>Otro</strong><span>Importe neto por crédito (USD)</span></label><input id="otherPrice" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="14.55" aria-label="Otro importe neto por crédito"></div><input id="qtyOther" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="Créditos vendidos a otro precio"><div class="tier-total"><strong id="salesOther">$0.00</strong><small id="profitOther">—</small></div></div>
+<div class="tier-row"><label for="otherPrice"><strong>Otro</strong> <span>por crédito</span></label><input id="otherPrice" type="number" min="0" step="0.01" inputmode="decimal" value="0" aria-label="Otro importe neto recibido en dólares"><div class="tier-total"><strong id="salesOther">$0.00</strong><small id="profitOther">—</small></div></div>
 <p id="allocation" class="muted" role="status"></p></div>
 <div class="simple-results" aria-live="polite"><div class="line"><span>Costo por crédito</span><strong id="unitUsd">—</strong></div><div class="line"><span>Créditos de este cobro</span><strong id="assigned">0</strong></div><div class="line"><span>Disponibles después de este cobro</span><strong id="remaining">—</strong></div><div class="line"><span>Ingresos totales</span><strong id="calcSales">—</strong></div><div class="line"><span>Costo de créditos asignados</span><strong id="soldCost">—</strong></div><div class="line"><span>Saldo acumulado tras este cobro</span><strong id="cashBalance">—</strong></div>
 <div class="simple-profit"><div class="metric">Ganancia bruta de este cobro</div><div id="calcProfit" class="number green">—</div></div>
@@ -128,9 +128,9 @@ function render(){
  $('liveStock').textContent=b?String(validQty):'—';
  $('liveStockDetail').textContent=b?sold+' vendidos de '+originalQty+' comprados · '+money.format(cost)+' por crédito':'Selecciona una inversión registrada. Las cifras de la calculadora son una simulación.';
  const tiers=[15,20,25,30].map(price=>({price,count:read('qty'+price),key:price}));
- const otherPrice=read('otherPrice'),otherCount=read('qtyOther');
+ const otherPrice=readOtherAmount(),otherCount=otherPrice>0?1:0;
  tiers.push({price:otherPrice,count:otherCount,key:'Other'});
- const validOther=otherCount===0||isOtherPrice(otherPrice);
+ const validOther=otherPrice===0||isOtherPrice(otherPrice);
  const validCounts=tiers.every(t=>Number.isSafeInteger(t.count)&&t.count>=0);
  const assigned=validCounts?tiers.reduce((sum,t)=>sum+t.count,0):null;
  const valid=validOther&&validQty!==null&&assigned!==null&&Number.isSafeInteger(assigned)&&assigned<=validQty;
@@ -144,7 +144,7 @@ function render(){
  $('remaining').textContent=valid?String(validQty-assigned):'—';
  $('allocation').textContent=!validCounts?'Introduce cantidades enteras de cero o más.':!validOther?'Introduce un importe neto válido en Otro.':validQty===null?'Introduce una cantidad válida de créditos comprados.':!valid?'La cantidad supera los créditos disponibles. Corrige las cantidades.':validQty===assigned?'No quedarán créditos después de este cobro.':(validQty-assigned)+' créditos disponibles después de este cobro.';
  $('allocation').classList.toggle('calc-negative',!valid);
- for(const t of tiers){$('sales'+t.key).textContent=valid?money.format(t.count*(t.price??0)):'—';$('profit'+t.key).textContent=cost!==null&&t.price!==null?money.format(t.price-cost)+' ganancia / crédito':'—';}
+ for(const t of tiers){$('sales'+t.key).textContent=valid?money.format(t.count*(t.price??0)):'—';$('profit'+t.key).textContent=cost!==null&&t.price!==null&&(t.key!=='Other'||t.price>0)?money.format(t.price-cost)+' ganancia / crédito':'—';}
  const date=quote.date?new Date(quote.date).toLocaleString('es-PR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Puerto_Rico'}):'cotización anterior';
  const exact=mxn===quote.mxn&&usd===quote.usd;
  $('quoteStatus').textContent=editing?'Copia los pesos que recibe tu proveedor y el total a pagar en USD (incluidas las comisiones) desde Remitly. Después guarda.':(exact?'Cotización de referencia: ':'Estimación con cotización de referencia: ')+date+'. No es una tasa en vivo.';
@@ -152,7 +152,7 @@ function render(){
 $('mxnTarget').value=quote.mxn.toFixed(2);$('usdSent').value=quote.usd.toFixed(2);
 $('calcForm').addEventListener('submit',e=>e.preventDefault());
 $('calcForm').addEventListener('input',e=>{if(e.target.id==='mxnTarget'||e.target.id==='usdSent'){direction=e.target.id==='mxnTarget'?'mxn':'usd';sync()}render()});
-[15,20,25,30,'Other'].forEach(p=>$('qty'+p).addEventListener('input',render));$('otherPrice').addEventListener('input',render);
+[15,20,25,30].forEach(p=>$('qty'+p).addEventListener('input',render));$('otherPrice').addEventListener('input',render);
 $('editQuote').addEventListener('click',()=>{
  if(!editing){editing=true;$('editQuote').textContent='Guardar cotización';render();$('mxnTarget').focus();return}
  const mxn=read('mxnTarget'),usd=read('usdSent');
@@ -162,6 +162,7 @@ $('editQuote').addEventListener('click',()=>{
 });
 
 const historyKey='sunset-monthly-sales-v1';
+const readOtherAmount=()=>{const el=$('otherPrice');return el.value.trim()===''&&!el.validity.badInput?0:read('otherPrice')};
 const isOtherPrice=n=>Number.isFinite(n)&&n>0&&Number.isSafeInteger(Math.round(n*100))&&Math.abs(n-Math.round(n*100)/100)<1e-8;
 const validOtherSale=x=>!(x.counts[4]>0)||isOtherPrice(x.otherPrice);
 const normalizeSale=x=>({...x,counts:Array.from({length:5},(_,i)=>x.counts[i]??0)});
@@ -218,8 +219,9 @@ function renderMonth(){
 }
 $('monthFilter').addEventListener('change',renderMonth);
 $('saveSales').addEventListener('click',()=>{
- const date=$('saleDate').value,b=findBatch($('saleBatch').value),counts=[15,20,25,30,'Other'].map(p=>read('qty'+p)),otherPrice=read('otherPrice');
- if(counts[4]>0&&!isOtherPrice(otherPrice)){saleFeedback('Introduce un importe neto válido en Otro.');return}
+ const date=$('saleDate').value,b=findBatch($('saleBatch').value),counts=[15,20,25,30].map(p=>read('qty'+p)),otherPrice=readOtherAmount();
+ counts.push(otherPrice>0?1:0);
+ if(otherPrice!==0&&!isOtherPrice(otherPrice)){saleFeedback('Introduce un importe neto válido en Otro.');return}
  const count=counts.reduce((a,b)=>a+(b??0),0);
  if(!b||!purchasesReadable||!historyReadable||!date||!$('saleDate').validity.valid||date<b.date||date>today||!counts.every(n=>Number.isSafeInteger(n)&&n>=0)||!Number.isSafeInteger(count)||count<=0||count>b.qty-batchSold(b)||!$('confirmSale').checked){saleFeedback('No se guardó la venta. Selecciona una inversión, verifica la fecha y los créditos disponibles y confirma el cobro.');return}
  const entry={id:newId(),date,counts,...(counts[4]>0?{otherPrice:round(otherPrice)}:{}),unit:b.usd/b.qty,batchId:b.id,customer:$('saleCustomer').value.trim()};
@@ -227,7 +229,7 @@ $('saveSales').addEventListener('click',()=>{
  if(!persist([...history,entry]))return;
  const receipt=totals(entry),left=b.qty-batchSold(b),detail=money.format(receipt.revenue)+' · '+receipt.qty+' crédito(s) vendido(s) · '+left+' disponibles';
  saleFeedback('¡Venta guardada con éxito!\n'+detail,true,detail);
- $('monthFilter').value=date.slice(0,7);[15,20,25,30,'Other'].forEach(p=>$('qty'+p).value='0');$('otherPrice').value='';$('confirmSale').checked=false;$('saleCustomer').value='';render();renderMonth();refreshBatches();$('batchFilter').value=b.id;renderBatch();
+ $('monthFilter').value=date.slice(0,7);[15,20,25,30].forEach(p=>$('qty'+p).value='0');$('otherPrice').value='0';$('confirmSale').checked=false;$('saleCustomer').value='';render();renderMonth();refreshBatches();$('batchFilter').value=b.id;renderBatch();
 });
 const csvText=v=>'"'+(/^[=+\-@\t\r]/.test(v)?"'"+v:v).replace(/"/g,'""')+'"';
 $('exportSales').addEventListener('click',()=>{
