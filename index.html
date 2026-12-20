@@ -44,8 +44,8 @@ button:disabled,fieldset:disabled{opacity:.55;cursor:not-allowed}fieldset:disabl
 
 /* Centered, gently pulsing sign-in wordmark */
 header:has(> #privateNav.hide){justify-content:center}
-header:has(> #privateNav.hide) > .brand{text-align:center;animation:signInBrandGlow 4s ease-in-out infinite;filter:drop-shadow(0 0 7px #b66aff80) drop-shadow(0 0 16px #64dfff40)}
-@keyframes signInBrandGlow{0%,100%{filter:drop-shadow(0 0 5px #b66aff66) drop-shadow(0 0 12px #64dfff33)}50%{filter:drop-shadow(0 0 12px #d47affb3) drop-shadow(0 0 24px #64dfff80)}}
+header:has(> #privateNav.hide) > .brand{text-align:center;transform-origin:center;animation:signInBrandGlow 3s ease-in-out infinite;filter:drop-shadow(0 0 7px #b66aff80) drop-shadow(0 0 16px #64dfff40)}
+@keyframes signInBrandGlow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px #b66aff66) drop-shadow(0 0 12px #64dfff33)}45%{transform:scale(1.09);filter:drop-shadow(0 0 12px #d47affb3) drop-shadow(0 0 24px #64dfff80)}65%{transform:scale(1.025);filter:drop-shadow(0 0 8px #b66aff90) drop-shadow(0 0 16px #64dfff55)}78%{transform:scale(1.045);filter:drop-shadow(0 0 9px #d47aff99) drop-shadow(0 0 19px #64dfff66)}}
 @media(prefers-reduced-motion:reduce){header:has(> #privateNav.hide) > .brand{animation:none}}
 </style></head><body>
 <header><div class="brand">Sunset TV</div><nav id="privateNav" class="hide" aria-label="Áreas de Sunset TV"><button id="adminBtn" class="hide" disabled type="button">Administración</button><button id="clientBtn" class="hide" disabled type="button">Clientes</button></nav></header>
