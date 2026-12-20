@@ -81,6 +81,23 @@ header:has(> #privateNav.admin-mode) > .brand{text-align:center;transform-origin
   .currency-input input{font-size:clamp(16px,3.3vw,24px)}
   main, #admin, #client{min-width:0;max-width:100%}
 }
+/* Normalize native date and month controls, including iOS Safari. */
+#admin input[type="date"],#admin input[type="month"]{
+ display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+ inline-size:100%;max-inline-size:100%;min-inline-size:0;
+ -webkit-appearance:none;appearance:none;
+ height:calc(1.25em + 26px);min-height:0;max-height:calc(1.25em + 26px);
+ line-height:1.25;padding:12px;border-radius:9px;text-align:left;
+}
+#admin input[type="date"]::-webkit-date-and-time-value,
+#admin input[type="month"]::-webkit-date-and-time-value{
+ min-width:0;max-width:100%;margin:0;text-align:left;line-height:1.25;
+}
+#admin input[type="date"]::-webkit-datetime-edit,
+#admin input[type="month"]::-webkit-datetime-edit{
+ min-width:0;padding:0;
+}
+#cloudAdmin form,#cloudAdmin label,#purchaseForm{min-width:0;max-width:100%}
 </style></head><body>
 <header><div class="brand">Sunset TV</div><nav id="privateNav" class="hide" aria-label="Áreas de Sunset TV"></nav><button id="cloudLogout" class="hide" type="button">Cerrar sesión</button></header>
 <main><section class="card" id="cloudAccess" style="margin-bottom:16px"><h2>Acceso privado · Sunset TV</h2><p id="cloudNotice" class="muted" role="status">Inicia sesión para acceder a tu cuenta de Sunset TV.</p><form id="cloudLogin"><label for="cloudEmail">Correo electrónico</label><input id="cloudEmail" name="username" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="cloudPassword">Contraseña</label><input id="cloudPassword" name="password" type="password" autocomplete="current-password" required><label class="confirm-sale"><input id="rememberCloudEmail" type="checkbox"> Recordar mi correo en este dispositivo</label><p id="rememberEmailStatus" class="muted" role="status" style="margin:4px 0 10px"></p><button class="primary" type="submit">Iniciar sesión</button><button id="forgotPassword" type="button" style="background:transparent;color:#80e9ff">¿Olvidaste tu contraseña?</button></form><form id="recoveryRequest" class="hide"><label for="recoveryEmail">Correo electrónico de tu cuenta</label><input id="recoveryEmail" type="email" autocomplete="email" required><button class="primary" type="submit">Enviar enlace de recuperación</button><button id="recoveryBack" type="button">Volver a iniciar sesión</button></form><form id="recoveryChange" class="hide"><label for="newPassword">Nueva contraseña (mínimo 8 caracteres)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required><label for="confirmPassword">Confirmar nueva contraseña</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required><button class="primary" type="submit">Guardar nueva contraseña</button><button id="recoveryCancel" type="button">Cancelar</button></form></section>
