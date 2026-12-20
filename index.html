@@ -78,16 +78,17 @@ header:has(> #privateNav.admin-mode) > .brand{text-align:center;transform-origin
 /* Center the signed-in title independently of the logout button. */
 @media screen{
  header:has(> #cloudLogout:not(.hide)){position:relative;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(36px,auto)}
- header:has(> #cloudLogout:not(.hide)) > .brand{grid-column:1/-1;grid-row:1;justify-self:center;text-align:center;position:relative;top:24px}
+ header:has(> #cloudLogout:not(.hide)) > .brand{grid-column:1/-1;grid-row:1;justify-self:center;text-align:center;position:relative;top:24px;font-size:46px}
  header:has(> #cloudLogout:not(.hide)) > #cloudLogout{position:absolute;right:24px;top:27px;grid-column:auto;grid-row:auto}
 }
 @media screen and (max-width:700px){
- header:has(> #cloudLogout:not(.hide)) > .brand{top:28px}
+ header:has(> #cloudLogout:not(.hide)) > .brand{top:28px;font-size:clamp(32px,9vw,42px)}
  header:has(> #cloudLogout:not(.hide)) > #cloudLogout{right:16px;top:18px}
 }
 @media screen and (max-height:500px){
  header:has(> #cloudLogout:not(.hide)) > .brand{top:12px}
 }
+@media screen and (max-width:360px) and (min-height:501px){header:has(> #cloudLogout:not(.hide)) > .brand{top:36px}}
 /* Keep mobile form controls at a readable size to prevent iOS focus zoom. */
 @media (max-width: 900px), (pointer: coarse){
   input:not([type=checkbox]):not([type=radio]), select, textarea{font-size:16px;min-width:0;max-width:100%}
@@ -471,6 +472,12 @@ renderMonth();refreshBatches();renderYear();
 const base='https://krxgqdwwpndxigvziktp.supabase.co';
 const publicKey="sb_publishable_hOLJp9R0V4ELWmHri-37EQ_gWD8D_BJ";
 let session=null,adminMode=false,revision=null,auto=false,busy=false,dirty=false,timer=null,signingOut=false;
+const sessionKey='sunset-tv-auth-session-v1';
+let refreshPending=null;
+function readSavedSession(){try{const v=JSON.parse(sessionStorage.getItem(sessionKey)||'null');return v&&typeof v.access_token==='string'&&typeof v.refresh_token==='string'&&v.refresh_token&&Number.isFinite(v.expires_at)?v:null}catch(e){return null}}
+function clearSavedSession(){try{sessionStorage.removeItem(sessionKey)}catch(e){}}
+function saveSession(){try{sessionStorage.setItem(sessionKey,JSON.stringify({access_token:session.access_token,refresh_token:session.refresh_token,expires_at:session.expires_at}));return true}catch(e){return false}}
+function acceptSession(v){if(!v?.access_token||!v.refresh_token||!v.user?.id)throw Error('No se recibió una sesión válida.');if(v.user.app_metadata?.sunset_role!=='admin')throw Error('Este panel es de uso administrativo.');const expires=Number(v.expires_at)||Math.floor(Date.now()/1000)+Number(v.expires_in);if(!Number.isFinite(expires))throw Error('No se recibió la fecha de expiración de la sesión.');session={...v,expires_at:expires};adminMode=true;saveSession();}
  const rememberedEmailKey='sunset-remembered-email-v1';
  function restoreRememberedEmail(){let email='';try{email=localStorage.getItem(rememberedEmailKey)||''}catch(e){}$('cloudEmail').value=email;$('rememberCloudEmail').checked=!!email;}
  function rememberLoginEmail(email){try{if($('rememberCloudEmail').checked)localStorage.setItem(rememberedEmailKey,email);else localStorage.removeItem(rememberedEmailKey);return true}catch(e){return false}}
@@ -494,10 +501,30 @@ async function request(path,method='GET',body,extra={}){
  if(session?.access_token)headers.Authorization='Bearer '+session.access_token;
  const res=await fetch(base+path,{method,headers,...(body===undefined?{}:{body:JSON.stringify(body)})});
  const raw=await res.text();let data=null;try{data=raw?JSON.parse(raw):null}catch(e){}
- if(!res.ok)throw Error(res.status===401?'Sesión vencida o credenciales incorrectas.':(data?.msg||data?.message||data?.error_description||'Error HTTP '+res.status));
+ if(!res.ok){const err=Error(res.status===401?'Sesión vencida o credenciales incorrectas.':(data?.msg||data?.message||data?.error_description||'Error HTTP '+res.status));err.status=res.status;throw err;}
  return data;
 }
-const api=(path,method='GET',body,extra={})=>request('/rest/v1/'+path,method,body,extra);
+async function refreshSessionIfNeeded(force=false){
+ if(refreshPending)return refreshPending;
+ if(!session?.refresh_token||signingOut)throw Error('Inicia sesión nuevamente.');
+ if(!force&&session.expires_at>Date.now()/1000+60)return;
+ const previous=session;
+ refreshPending=(async()=>{
+  try{
+   const refreshed=await request('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:previous.refresh_token});
+   if(session!==previous||signingOut)throw Error('La sesión cambió.');
+   acceptSession(refreshed);
+  }catch(err){
+   if(session===previous&&[400,401,403].includes(err.status)){
+    clearSavedSession();session=null;adminMode=false;auto=false;clearTimeout(timer);
+    $('cloudAdmin').classList.add('hide');authForm('login','Tu sesión venció. Inicia sesión nuevamente.');view();
+   }
+   throw err;
+  }
+ })();
+ try{await refreshPending}finally{refreshPending=null}
+}
+const api=async(path,method='GET',body,extra={})=>{await refreshSessionIfNeeded();return request('/rest/v1/'+path,method,body,extra);};
 const ensureAdmin=()=>{if(!session||!adminMode)throw Error('Inicia sesión como administrador.')};
 const recoveryRedirect='https://huxcasti.github.io/sunset-tv/';
 let recoveryToken=null;
@@ -726,29 +753,53 @@ $('cloudLogin').onsubmit=async e=>{
  try{
   const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;
   if(document.activeElement&&$('cloudLogin').contains(document.activeElement))document.activeElement.blur();
-  session=await request('/auth/v1/token?grant_type=password','POST',{email,password});
-  if(!session?.access_token||!session.user)throw Error('No se recibió una sesión válida.');
-  adminMode=session.user.app_metadata?.sunset_role==='admin';
-  if(!adminMode){try{await request('/auth/v1/logout','POST')}catch(e){}session=null;throw Error('Este panel es de uso administrativo.');}
+  const authenticated=await request('/auth/v1/token?grant_type=password','POST',{email,password});
+  if(authenticated?.user?.app_metadata?.sunset_role!=='admin'){if(authenticated?.access_token){try{await request('/auth/v1/logout','POST',undefined,{Authorization:'Bearer '+authenticated.access_token})}catch(e){}}throw Error('Este panel es de uso administrativo.');}
+  acceptSession(authenticated);
   const rememberFailed=!rememberLoginEmail(email);$('cloudLogin').reset();restoreRememberedEmail();$('rememberEmailStatus').textContent=rememberFailed?'No se pudo guardar o borrar el correo en este navegador.':'';$('cloudLogin').classList.add('hide');
-  $('cloudAdmin').classList.toggle('hide',!adminMode);
-  status('cloudNotice',adminMode?'Sesión de administrador iniciada. Los datos de la nube son privados.':'Sesión de cliente iniciada.');
-  if(adminMode)await startAutoSync();
-  view(adminMode?'admin':'client');
-  requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'}));
-  if(adminMode){try{await loadCustomers()}catch(e){status('cloudCustomerStatus',errorMessage(e))}}
+  await openAdminSession();
  }catch(err){if(session?.access_token&&session.user){syncStatus(errorMessage(err))}else status('cloudNotice',errorMessage(err));}finally{btn.disabled=false}
 };
 $('cloudLogout').onclick=async()=>{
+ if(refreshPending){try{await refreshPending}catch(e){}}
  if(dirty&&auto&&!busy){clearTimeout(timer);await flush()}
  if(dirty&&!confirm('Hay cambios sin confirmar en la nube. Permanecerán en este navegador. ¿Cerrar sesión?'))return;
- signingOut=true;view(null);auto=false;dirty=false;clearTimeout(timer);setBusy(true);
+ signingOut=true;clearSavedSession();view(null);auto=false;dirty=false;clearTimeout(timer);setBusy(true);
  try{if(session)await request('/auth/v1/logout','POST')}catch(e){}finally{
  session=null;adminMode=false;signingOut=false;revision=null;customers=[];$('expiryList').replaceChildren();
  $('cloudCustomerDetails').replaceChildren();$('cloudCustomerSelect').replaceChildren(new Option('Seleccionar',''));
  syncStatus();$('cloudAdmin').classList.add('hide');$('cloudLogin').classList.remove('hide');
  view(null);status('cloudNotice','Sesión cerrada. Inicia sesión para acceder a tu cuenta.');setBusy(false)}
 };
-handleRecovery();
+async function openAdminSession(){
+ $('cloudLogin').classList.add('hide');
+ $('cloudAdmin').classList.remove('hide');
+ status('cloudNotice','Verificando tus datos de Sunset TV…');
+ await startAutoSync();
+ if(!session||!adminMode)return;
+ view();
+ requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'}));
+ try{await loadCustomers()}catch(e){status('cloudCustomerStatus',errorMessage(e))}
+}
+async function restoreSession(){
+ const stored=readSavedSession();if(!stored)return;
+ authForm(null,'Restaurando tu sesión…');
+ try{
+  session=stored;
+  if(stored.expires_at<=Date.now()/1000+60){
+   await refreshSessionIfNeeded(true);
+  }else{
+   try{const user=await request('/auth/v1/user');acceptSession({...stored,user})}
+   catch(err){if(err.status===401)await refreshSessionIfNeeded(true);else throw err}
+  }
+  await openAdminSession();
+ }catch(err){
+  if([400,401,403].includes(err.status)||err.message==='Este panel es de uso administrativo.')clearSavedSession();
+  session=null;adminMode=false;auto=false;clearTimeout(timer);$('cloudAdmin').classList.add('hide');view();
+  authForm('login','No se pudo restaurar la sesión. Puedes actualizar la página o iniciar sesión nuevamente.');
+ }
+}
+const recoveryParams=new URLSearchParams(location.hash.slice(1)),recoveryQuery=new URLSearchParams(location.search);
+if(recoveryParams.get('type')==='recovery'||recoveryParams.has('error')||recoveryParams.has('error_code')||recoveryQuery.has('error')||recoveryQuery.has('error_code')){clearSavedSession();handleRecovery()}else{restoreSession()}
 })();
 </script></body></html>
