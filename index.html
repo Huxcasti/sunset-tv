@@ -89,6 +89,21 @@ header:has(> #privateNav.admin-mode) > .brand{text-align:center;transform-origin
  header:has(> #cloudLogout:not(.hide)) > .brand{top:12px}
 }
 @media screen and (max-width:360px) and (min-height:501px){header:has(> #cloudLogout:not(.hide)) > .brand{top:36px}}
+/* Sunset TV neon logout control. */
+#cloudLogout{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ border:1px solid #a788e880;border-radius:10px;
+ background:linear-gradient(125deg,#142536e8,#281735ee);
+ color:#e5d3ff;font-weight:600;letter-spacing:.01em;
+ box-shadow:0 0 12px #ad67f326,inset 0 1px 0 #e4c8ff12;
+ transition:border-color .18s,box-shadow .18s,background .18s;
+}
+#cloudLogout svg{flex:none;color:#84e7f6}
+#cloudLogout:focus-visible{outline:2px solid #86eaff;outline-offset:3px}
+@media(hover:hover){#cloudLogout:hover:not(:disabled){border-color:#83eaff;box-shadow:0 0 15px #80eaff42;background:linear-gradient(125deg,#18394b,#38204b)}}
+#cloudLogout:active:not(:disabled){background:#302044;border-color:#ed9aff}
+@media(max-width:700px){#cloudLogout{padding:7px 8px;gap:4px;font-size:10px}#cloudLogout svg{width:13px;height:13px}}
+@media(prefers-reduced-motion:reduce){#cloudLogout{transition:none}}
 /* Keep mobile form controls at a readable size to prevent iOS focus zoom. */
 @media (max-width: 900px), (pointer: coarse){
   input:not([type=checkbox]):not([type=radio]), select, textarea{font-size:16px;min-width:0;max-width:100%}
@@ -168,7 +183,7 @@ header:has(> #privateNav.admin-mode) > .brand{text-align:center;transform-origin
 #admin .folder-report-status:empty{display:none}
 @media(max-width:420px){#admin .sunset-folder>summary{padding:13px;gap:10px}#admin .folder-content{padding:8px}#admin .folder-label strong{font-size:16px}}
 </style></head><body>
-<header><div class="brand">Sunset TV</div><nav id="privateNav" class="hide" aria-label="Áreas de Sunset TV"></nav><button id="cloudLogout" class="hide" type="button">Cerrar sesión</button></header>
+<header><div class="brand">Sunset TV</div><nav id="privateNav" class="hide" aria-label="Áreas de Sunset TV"></nav><button id="cloudLogout" class="hide" type="button"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5m5 5H3m10-8h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/></svg><span>Cerrar sesión</span></button></header>
 <main><section class="card" id="cloudAccess" style="margin-bottom:16px"><h2>Acceso privado · Sunset TV</h2><p id="cloudNotice" class="muted" role="status">Inicia sesión para acceder a tu cuenta de Sunset TV.</p><form id="cloudLogin"><label for="cloudEmail">Correo electrónico</label><input id="cloudEmail" name="username" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="cloudPassword">Contraseña</label><input id="cloudPassword" name="password" type="password" autocomplete="current-password" required><label class="confirm-sale"><input id="rememberCloudEmail" type="checkbox"> Recordar mi correo en este dispositivo</label><p id="rememberEmailStatus" class="muted" role="status" style="margin:4px 0 10px"></p><button class="primary" type="submit">Iniciar sesión</button><button id="forgotPassword" type="button" style="background:transparent;color:#80e9ff">¿Olvidaste tu contraseña?</button></form><form id="recoveryRequest" class="hide"><label for="recoveryEmail">Correo electrónico de tu cuenta</label><input id="recoveryEmail" type="email" autocomplete="email" required><button class="primary" type="submit">Enviar enlace de recuperación</button><button id="recoveryBack" type="button">Volver a iniciar sesión</button></form><form id="recoveryChange" class="hide"><label for="newPassword">Nueva contraseña (mínimo 8 caracteres)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required><label for="confirmPassword">Confirmar nueva contraseña</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required><button class="primary" type="submit">Guardar nueva contraseña</button><button id="recoveryCancel" type="button">Cancelar</button></form></section>
 <section id="admin" class="hide"><div class="folder-grid" aria-label="Áreas del panel"><details class="sunset-folder" id="folder-sales"><summary><span class="folder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18m-14 5h3"/></svg></span><span class="folder-label"><strong>Ventas y créditos</strong><small>Registrar ventas · calcular ganancias</small></span><svg class="folder-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="folder-content"><div class="card credit-calc" id="creditCalc">
 <div class="eyebrow">Sunset TV · Finanzas</div><h1>Control de créditos</h1><div class="simple-invest" aria-live="polite"><div class="metric">Créditos disponibles de la inversión seleccionada</div><div id="liveStock" class="number green">—</div><p id="liveStockDetail" class="muted" style="margin:6px 0 0">Selecciona una inversión registrada.</p></div><label for="saleBatch">Inversión de origen</label><select id="saleBatch"></select><p id="saleBatchInfo" class="muted"></p><details id="quoteDetails"><summary style="cursor:pointer;color:#c5b0f5">Conversor y simulación de una nueva compra</summary>
