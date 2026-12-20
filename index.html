@@ -104,6 +104,15 @@ header:has(> #privateNav.admin-mode) > .brand{text-align:center;transform-origin
  header:has(> #cloudLogout:not(.hide))::before{height:54px;top:6px}
 }
 @media(prefers-reduced-motion:reduce){header:has(> #cloudLogout:not(.hide))::before{animation:none}}
+/* Lower the signed-in sun and wordmark together without moving the folders or logout. */
+@media screen and (min-height:501px){
+ header:has(> #cloudLogout:not(.hide))::before{top:40px}
+ header:has(> #cloudLogout:not(.hide)) > .brand{top:32px}
+}
+@media screen and (max-height:500px){
+ header:has(> #cloudLogout:not(.hide))::before{top:16px}
+ header:has(> #cloudLogout:not(.hide)) > .brand{top:10px}
+}
 /* Sunset TV neon logout control. */
 #cloudLogout{
  display:inline-flex;align-items:center;justify-content:center;gap:5px;
