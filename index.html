@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090711"><title>Sunset TV | Portal</title><style>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090711"><title>Sunset TV | Administración</title><style>
 *{box-sizing:border-box}body{margin:0;background:#10121c;color:#f8f9ff;font:15px system-ui,-apple-system,sans-serif}button,input,select{font:inherit}button{cursor:pointer}header{max-width:1100px;margin:auto;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800;letter-spacing:-1px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#ffcf71,#fa694d 55%,#984a9e);display:grid;place-items:center;color:#19131c;font-size:26px}nav{display:flex;background:#1d2131;border-radius:12px;padding:4px;gap:4px}button{border:0;border-radius:10px;padding:11px 15px;background:#292e40;color:#fff;font-weight:650}nav button{background:transparent;color:#aeb4c8}nav button.active,.primary{background:#ffb66b;color:#1c1820}main{max-width:1100px;margin:auto;padding:16px 24px 48px}.notice{color:#ffcf97;background:#2b2330;border:1px solid #594031;border-radius:10px;padding:12px 16px;font-size:13px;margin-bottom:24px}h1{font-size:clamp(30px,5vw,45px);letter-spacing:-1.7px;margin:8px 0}h2{font-size:19px;margin:0 0 16px}p{color:#b0b6c9;line-height:1.6}.eyebrow{color:#ffb66b;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:2px}.hero{padding:35px 24px;border-radius:24px;background:radial-gradient(ellipse at 95% 0%,#77453f,transparent 55%),linear-gradient(135deg,#292335,#1a1e2d);border:1px solid #3a3447;margin-bottom:22px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:#1b1f2d;border:1px solid #303548;padding:20px;border-radius:16px;min-width:0}.metric{color:#abb2c6;font-size:13px}.number{font-size:clamp(23px,3vw,32px);font-weight:750;margin-top:12px;letter-spacing:-1px}.green{color:#8ae2b4}.split{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:12px}.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #303548}.line:last-child{border:0}.muted{color:#aeb4c8;font-size:13px}.tag{background:#233b37;color:#a2e9c1;padding:5px 9px;border-radius:20px;font-size:12px}.pending{background:#443624;color:#ffcf86}.bar{background:#303548;height:10px;border-radius:9px;overflow:hidden;margin:12px 0}.bar span{display:block;background:linear-gradient(90deg,#fa785e,#ffd17e);height:100%;width:70%}label{display:block;color:#b0b6c9;font-size:13px;margin:12px 0 6px}input,select{width:100%;background:#10121c;border:1px solid #394054;color:#fff;padding:12px;border-radius:9px}form button{margin-top:14px;width:100%}.hide{display:none!important}.client{max-width:650px;margin:auto}.client .card{margin-top:12px}.toast{min-height:23px;color:#8ae2b4;font-size:13px;margin-top:10px}footer{text-align:center;color:#828aa3;font-size:12px;margin-top:35px}@media(max-width:700px){header{padding:16px}main{padding:12px 16px 40px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.card{padding:16px}nav{width:100%}nav button{flex:1}.hero{padding:24px 18px}}
 /* Sunset TV brand art */
 .brand-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;overflow:hidden;background:radial-gradient(ellipse at 100% 35%,#51234e,transparent 65%),linear-gradient(135deg,#201b32,#161a2c);border-color:#4c365c;padding:20px 24px}.brand-hero .eyebrow{color:#e3a8ff}.brand-art{display:block;width:144px;height:auto;aspect-ratio:1;object-fit:contain;border-radius:16px;border:1px solid #513965;box-shadow:0 0 22px #a13eff38}.client .brand-art{width:192px}.brand-hero p{margin-bottom:0}@media(max-width:700px){.brand-hero{gap:14px;padding:18px}.brand-art{width:108px}.brand-hero h1{font-size:clamp(24px,6vw,34px)}.client .brand-hero{grid-template-columns:1fr;text-align:center}.client .brand-art{width:192px;grid-row:1;justify-self:center}.brand-hero .eyebrow{font-size:10px;letter-spacing:1px}}
@@ -82,9 +82,9 @@ header:has(> #privateNav.admin-mode) > .brand{text-align:center;transform-origin
   main, #admin, #client{min-width:0;max-width:100%}
 }
 </style></head><body>
-<header><div class="brand">Sunset TV</div><nav id="privateNav" class="hide" aria-label="Áreas de Sunset TV"><button id="clientBtn" class="hide" disabled type="button">Clientes</button></nav><button id="cloudLogout" class="hide" type="button">Cerrar sesión</button></header>
+<header><div class="brand">Sunset TV</div><nav id="privateNav" class="hide" aria-label="Áreas de Sunset TV"></nav><button id="cloudLogout" class="hide" type="button">Cerrar sesión</button></header>
 <main><section class="card" id="cloudAccess" style="margin-bottom:16px"><h2>Acceso privado · Sunset TV</h2><p id="cloudNotice" class="muted" role="status">Inicia sesión para acceder a tu cuenta de Sunset TV.</p><form id="cloudLogin"><label for="cloudEmail">Correo electrónico</label><input id="cloudEmail" name="username" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="cloudPassword">Contraseña</label><input id="cloudPassword" name="password" type="password" autocomplete="current-password" required><label class="confirm-sale"><input id="rememberCloudEmail" type="checkbox"> Recordar mi correo en este dispositivo</label><p id="rememberEmailStatus" class="muted" role="status" style="margin:4px 0 10px"></p><button class="primary" type="submit">Iniciar sesión</button><button id="forgotPassword" type="button" style="background:transparent;color:#80e9ff">¿Olvidaste tu contraseña?</button></form><form id="recoveryRequest" class="hide"><label for="recoveryEmail">Correo electrónico de tu cuenta</label><input id="recoveryEmail" type="email" autocomplete="email" required><button class="primary" type="submit">Enviar enlace de recuperación</button><button id="recoveryBack" type="button">Volver a iniciar sesión</button></form><form id="recoveryChange" class="hide"><label for="newPassword">Nueva contraseña (mínimo 8 caracteres)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required><label for="confirmPassword">Confirmar nueva contraseña</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required><button class="primary" type="submit">Guardar nueva contraseña</button><button id="recoveryCancel" type="button">Cancelar</button></form></section>
-<section id="admin" class="hide"><section id="cloudAdmin" class="card hide" style="margin-bottom:16px"><h2>Clientes y suscripciones</h2><p id="cloudCustomerStatus" class="muted" role="status"></p><form id="cloudCustomerForm"><label>Nombre del cliente<input id="cloudName" required maxlength="200"></label><label>Correo (opcional)<input id="cloudClientEmail" type="email"></label><label>Teléfono (opcional)<input id="cloudPhone" type="tel"></label><button type="submit" class="primary">Registrar cliente</button></form><label>Seleccionar cliente<select id="cloudCustomerSelect"><option value="">Seleccionar</option></select></label><p class="muted">Vincula el identificador de un usuario creado en Authentication para permitirle entrar a su portal.</p><form id="cloudLinkForm"><label>ID de usuario de Authentication<input id="cloudUserId" placeholder="UUID del usuario" required></label><button type="submit">Vincular cuenta del cliente</button></form><form id="cloudSubForm"><label>Fecha de inicio<input id="cloudStart" type="date" required></label><label>Vencimiento<input id="cloudExpiry" type="date" required></label><label>Precio USD<input id="cloudPrice" type="number" min="0" step=".01" required></label><button type="submit" class="primary">Registrar suscripción</button></form><form id="cloudPaymentForm"><label>Importe cobrado USD<input id="cloudAmount" type="number" min=".01" step=".01" required></label><label>Fecha de pago<input id="cloudPaidDate" type="date" required></label><label>Método de pago<input id="cloudMethod" maxlength="100"></label><label>Referencia (opcional)<input id="cloudPaymentRef" maxlength="200"></label><button type="submit">Registrar pago recibido</button></form><div id="cloudCustomerDetails" style="margin-top:16px"></div></section><div class="card credit-calc" id="creditCalc">
+<section id="admin" class="hide"><section id="cloudAdmin" class="card hide" style="margin-bottom:16px"><h2>Clientes y suscripciones</h2><div id="expiryWatch" style="margin:12px 0 18px" aria-live="polite"><h3>Próximos vencimientos</h3><div id="expiryList" class="muted"></div></div><p id="cloudCustomerStatus" class="muted" role="status"></p><form id="cloudCustomerForm"><label>Nombre del cliente<input id="cloudName" required maxlength="200"></label><label>Correo (opcional)<input id="cloudClientEmail" type="email"></label><label>Teléfono (opcional)<input id="cloudPhone" type="tel"></label><button type="submit" class="primary">Registrar cliente</button></form><label>Seleccionar cliente<select id="cloudCustomerSelect"><option value="">Seleccionar</option></select></label><form id="cloudSubForm"><label>Fecha de inicio<input id="cloudStart" type="date" required></label><label>Vencimiento<input id="cloudExpiry" type="date" required></label><label>Precio USD<input id="cloudPrice" type="number" min="0" step=".01" required></label><button type="submit" class="primary">Registrar suscripción</button></form><form id="cloudPaymentForm"><label>Importe cobrado USD<input id="cloudAmount" type="number" min=".01" step=".01" required></label><label>Fecha de pago<input id="cloudPaidDate" type="date" required></label><label>Método de pago<input id="cloudMethod" maxlength="100"></label><label>Referencia (opcional)<input id="cloudPaymentRef" maxlength="200"></label><button type="submit">Registrar pago recibido</button></form><div id="cloudCustomerDetails" style="margin-top:16px"></div></section><div class="card credit-calc" id="creditCalc">
 <div class="eyebrow">Sunset TV · Finanzas</div><h1>Control de créditos</h1><div class="simple-invest" aria-live="polite"><div class="metric">Créditos disponibles de la inversión seleccionada</div><div id="liveStock" class="number green">—</div><p id="liveStockDetail" class="muted" style="margin:6px 0 0">Selecciona una inversión registrada.</p></div><label for="saleBatch">Inversión de origen</label><select id="saleBatch"></select><p id="saleBatchInfo" class="muted"></p><details id="quoteDetails"><summary style="cursor:pointer;color:#c5b0f5">Conversor y simulación de una nueva compra</summary>
 <form id="calcForm" autocomplete="off">
 <div class="simple-currencies">
@@ -114,7 +114,6 @@ header:has(> #privateNav.admin-mode) > .brand{text-align:center;transform-origin
 <button id="printMonth" class="primary" type="button" style="margin-top:14px;width:100%">Descargar PDF mensual</button><button id="exportSales" type="button" style="margin-top:10px;width:100%">Exportar historial CSV</button>
 <p class="muted">Historial sin caducidad automática. El guardado en la nube se activa al iniciar sesión. Descarga una copia de seguridad regularmente. No incluye otros gastos. Las ventas antiguas sin inversión vinculada siguen en el resumen mensual, pero no se atribuyen automáticamente a una compra. </p></div><div class="card monthly-card"><div class="eyebrow">Informes financieros</div><h2>Resumen anual</h2><label for="reportYear">Año</label><select id="reportYear"></select><div class="monthly-metrics"><div><span class="metric">Ingresos cobrados</span><div class="number" id="yearRevenue">—</div></div><div><span class="metric">Inversiones pagadas</span><div class="number" id="yearPurchases">—</div></div></div><div class="line"><span>Costo de créditos vendidos</span><strong id="yearCost">—</strong></div><div class="line"><span>Créditos vendidos</span><strong id="yearQty">—</strong></div><div class="line"><span>Flujo de efectivo (cobros − compras)</span><strong id="yearCash">—</strong></div><div class="simple-profit"><div class="metric">Ganancia bruta anual</div><div class="number green" id="yearProfit">—</div></div><div id="yearMonths" class="report-scroll"></div><button class="primary" id="printYear" type="button" style="width:100%;margin-top:14px">Descargar PDF anual</button><p class="muted">Los informes incluyen todos los movimientos registrados del período seleccionado y los cálculos. El archivo PDF se genera directamente en tu dispositivo, sin usar la impresión del navegador.</p></div>
 <div class="card monthly-card hide" id="pdfActions"><h2>Tu informe está listo</h2><p class="muted" id="pdfStatus" role="status"></p><div class="pdf-links"><a id="pdfDownload" class="primary" href="#">Descargar PDF</a><button id="pdfShare" class="primary" type="button">Compartir PDF</button><a id="pdfPreview" href="#" target="_blank" rel="noopener">Abrir PDF</a></div></div><div class="card monthly-card"><h2>Copia de seguridad</h2><p id="cloudSyncStatus" class="muted hide" role="alert"></p><p class="muted">Conserva tus compras y cobros de todos los años. No se eliminan automáticamente. Guarda una copia fuera del navegador para recuperar tus registros.</p><button id="backupAll" type="button" class="primary" style="width:100%">Descargar copia de seguridad</button><label for="restoreFile">Restaurar o combinar una copia JSON</label><input id="restoreFile" type="file" accept=".json,application/json"><button id="restoreAll" type="button" style="width:100%;margin-top:10px">Restaurar copia</button><p id="reportStatus" class="muted" role="status"></p><p class="muted">El archivo contiene tus datos financieros y referencias de clientes. Guárdalo en un lugar privado.</p></div></section>
-<section id="client" class="client hide"><div class="hero brand-hero"><div><div class="eyebrow">Portal del cliente</div><h1>Bienvenido a Sunset TV.</h1><p>Tu suscripción, renovaciones y soporte desde un solo lugar.</p></div><img class="brand-art" src="assets/sunset-preview.webp" alt="Sunset TV, atardecer y triángulo de luces neón" width="192" height="192" decoding="async"></div><div class="card"><div class="line"><h2 style="margin:0">Mi suscripción</h2><span id="cloudSubStatus" class="tag pending">Sin sesión</span></div><div class="line"><span>Próxima renovación</span><strong id="cloudSubExpiry">—</strong></div><div class="line"><span>Precio de renovación</span><strong id="cloudSubPrice">—</strong></div><button class="primary" id="renew" disabled style="width:100%;margin-top:16px">Solicitar renovación</button><div id="clientStatus" class="toast" role="status"></div></div><div class="card"><h2>Centro de ayuda</h2><p>Los métodos de pago y el contacto de soporte se configurarán cuando el portal privado esté listo.</p></div></section>
 <footer>Sunset TV · Desarrollado por Huxcasti</footer></main><article id="printReport" aria-hidden="true"></article><div id="saleToast" class="sale-toast hide" role="status" aria-live="polite" aria-atomic="true"><span class="sale-toast-icon" aria-hidden="true">✓</span><div><strong>¡Venta guardada con éxito!</strong><span id="saleToastDetail"></span></div><button id="closeSaleToast" type="button" aria-label="Cerrar confirmación">×</button></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -382,8 +381,8 @@ let session=null,adminMode=false,revision=null,auto=false,busy=false,dirty=false
  function rememberLoginEmail(email){try{if($('rememberCloudEmail').checked)localStorage.setItem(rememberedEmailKey,email);else localStorage.removeItem(rememberedEmailKey);return true}catch(e){return false}}
  $('rememberCloudEmail').addEventListener('change',()=>{if(!$('rememberCloudEmail').checked){try{localStorage.removeItem(rememberedEmailKey)}catch(e){$('rememberEmailStatus').textContent='No se pudo borrar el correo guardado. Revisa el almacenamiento del navegador.';}}});
  restoreRememberedEmail();
-function view(which){const allowed=session?.access_token&&session.user&&!signingOut?(adminMode?"admin":"client"):null;$('privateNav').classList.toggle("hide",!allowed);$('privateNav').classList.toggle("admin-mode",allowed==="admin");$('cloudAccess').classList.toggle("hide",!!allowed||signingOut);$('cloudLogout').classList.toggle("hide",!allowed);for(const key of ["admin","client"]){const authorized=key===allowed,active=authorized&&key===which;$(key).classList.toggle("hide",!active);if(key==="client"){const btn=$("clientBtn");btn.disabled=!authorized;btn.classList.toggle("hide",!authorized);btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active))}}if(allowed!=="admin"){$("saleToast").classList.add("hide");$("printReport").replaceChildren();$("pdfActions").classList.add("hide")}}
-$('clientBtn').onclick=()=>view("client");view(null);
+function view(){const allowed=!!(session?.access_token&&session.user&&adminMode&&!signingOut);$('privateNav').classList.toggle('hide',!allowed);$('privateNav').classList.toggle('admin-mode',allowed);$('cloudAccess').classList.toggle('hide',allowed||signingOut);$('cloudLogout').classList.toggle('hide',!allowed);$('admin').classList.toggle('hide',!allowed);if(!allowed){$('saleToast').classList.add('hide');$('printReport').replaceChildren();$('pdfActions').classList.add('hide')}}
+view(null);
 const status=(id,s)=>{$(id).textContent=s};
 const errorMessage=e=>e instanceof Error?e.message:'Error de conexión';
 async function request(path,method='GET',body,extra={}){
@@ -453,20 +452,6 @@ async function handleRecovery(){
 
 function dateVal(id){return $(id).value}
 function syncStatus(msg=''){status('cloudSyncStatus',msg?'Guardado en la nube no disponible.':'');$('cloudSyncStatus').classList.toggle('hide',!msg)}
-function clearClient(){
- status('cloudSubStatus','Sin sesión');status('cloudSubExpiry','—');status('cloudSubPrice','—');status('clientStatus','');
-}
-async function showClient(){
- clearClient();
- try{
-  const customers=await api('customers?select=id&user_id=eq.'+encodeURIComponent(session.user.id));
-  if(!customers.length){status('clientStatus','Tu cuenta todavía no está vinculada a un cliente. Contacta a administración.');return}
-  const data=await api('subscriptions?select=starts_on,expires_on,price_usd,status&customer_id=eq.'+encodeURIComponent(customers[0].id)+'&order=expires_on.desc&limit=1');
-  if(!data.length){status('cloudSubStatus','Sin suscripción');return}
-  const sub=data[0], state=sub.status==='active'?(sub.starts_on>today?'Próxima':sub.expires_on<today?'Vencida':'Activa'):sub.status==='cancelled'?'Cancelada':'Suspendida';
-  status('cloudSubStatus',state);status('cloudSubExpiry',sub.expires_on);status('cloudSubPrice',money.format(Number(sub.price_usd)));
- }catch(e){status('clientStatus',errorMessage(e))}
-}
 async function readState(){
  ensureAdmin();const rows=await api('finance_state?select=id,revision,history,purchases,quote&id=eq.1');
  if(!rows||rows.length!==1)throw Error('No se encontró el almacenamiento financiero privado.');
@@ -556,13 +541,35 @@ persistPurchases=function(next){const ids=new Set(next.map(x=>x.id));const delet
 $('editQuote').addEventListener('click',()=>{if(!editing)schedule()});
 const oldRestore=$('restoreAll').onclick;$('restoreAll').onclick=async function(){await oldRestore();schedule()};
 let customers=[];
+async function refreshExpiryWatch(){
+ const target=$('expiryList');
+ const todayPR=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Puerto_Rico',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const day=type=>todayPR.find(p=>p.type===type).value;
+ const date=day('year')+'-'+day('month')+'-'+day('day');
+ const baseDay=Date.parse(date+'T00:00:00Z');
+ const limit=new Date(baseDay+2*86400000).toISOString().slice(0,10);
+ try{
+  const records=await api('subscriptions?select=customer_id,expires_on,starts_on,status&status=eq.active&starts_on=lte.'+limit+'&expires_on=gte.'+date+'&order=expires_on.desc');
+  if(!adminMode)return;
+  const latest=new Map();
+  for(const r of records)if(!latest.has(r.customer_id))latest.set(r.customer_id,r);
+  const upcoming=[...latest.values()].filter(r=>r.expires_on<=limit).sort((a,b)=>a.expires_on.localeCompare(b.expires_on));
+  target.replaceChildren();
+  for(const r of upcoming){
+   const days=Math.round((Date.parse(r.expires_on+'T00:00:00Z')-baseDay)/86400000);
+   const name=customers.find(c=>c.id===r.customer_id)?.full_name||'Cliente';
+   target.append(node('p',name+' · '+(days===0?'Vence hoy':days===1?'Vence mañana':'Vence en 2 días')+' · '+r.expires_on));
+  }
+  if(!upcoming.length)target.textContent='No hay suscripciones que venzan en los próximos 2 días.';
+ }catch(e){target.textContent='No se pudieron consultar los vencimientos.'}
+}
 async function loadCustomers(){
  ensureAdmin();const prior=$('cloudCustomerSelect').value;
- customers=await api('customers?select=id,full_name,user_id&order=full_name.asc');
+ customers=await api('customers?select=id,full_name&order=full_name.asc');
  const select=$('cloudCustomerSelect');select.replaceChildren(new Option('Seleccionar',''));
  for(const c of customers)select.add(new Option(c.full_name,c.id));
  if(customers.some(c=>c.id===prior))select.value=prior;
- await customerDetails();
+ await customerDetails();await refreshExpiryWatch();
 }
 function selected(){const id=$('cloudCustomerSelect').value;if(!id)throw Error('Selecciona un cliente.');return id}
 async function customerDetails(){
@@ -571,7 +578,7 @@ async function customerDetails(){
  const c=customers.find(x=>x.id===id);if(!c)return;
  const [subs,pays]=await Promise.all([api('subscriptions?select=starts_on,expires_on,price_usd,status&customer_id=eq.'+encodeURIComponent(id)+'&order=expires_on.desc'),api('payments?select=paid_on,amount_usd,method,reference&customer_id=eq.'+encodeURIComponent(id)+'&order=paid_on.desc')]);
  if($('cloudCustomerSelect').value!==id||!adminMode)return;
- target.append(node('p',c.user_id?'Cuenta de cliente vinculada':'Cuenta no vinculada'),node('h2','Suscripciones'));
+ target.append(node('h2','Suscripciones'));
  for(const s of subs)target.append(node('p',s.starts_on+' – '+s.expires_on+' · '+money.format(Number(s.price_usd))+' · '+s.status));
  if(!subs.length)target.append(node('p','Sin suscripciones.'));
  target.append(node('h2','Pagos recibidos'));
@@ -583,8 +590,7 @@ function form(id,action){
  $(id).onsubmit=async e=>{e.preventDefault();const btn=$(id).querySelector('button');btn.disabled=true;try{ensureAdmin();await action();status('cloudCustomerStatus','Guardado en Sunset TV.');}catch(err){status('cloudCustomerStatus',errorMessage(err));}finally{btn.disabled=false}};
 }
 form('cloudCustomerForm',async()=>{const name=$('cloudName').value.trim();if(!name)throw Error('Escribe el nombre.');await api('customers','POST',{full_name:name,email:$('cloudClientEmail').value.trim()||null,phone:$('cloudPhone').value.trim()||null});$('cloudCustomerForm').reset();await loadCustomers()});
-form('cloudLinkForm',async()=>{const uid=$('cloudUserId').value.trim();if(!/^[0-9a-f-]{36}$/i.test(uid))throw Error('Identificador inválido.');await api('customers?id=eq.'+encodeURIComponent(selected()),'PATCH',{user_id:uid});$('cloudLinkForm').reset();await loadCustomers()});
-form('cloudSubForm',async()=>{const start=dateVal('cloudStart'),end=dateVal('cloudExpiry');if(end<start)throw Error('El vencimiento no puede ser anterior al inicio.');await api('subscriptions','POST',{customer_id:selected(),starts_on:start,expires_on:end,price_usd:Number($('cloudPrice').value)});await customerDetails()});
+form('cloudSubForm',async()=>{const start=dateVal('cloudStart'),end=dateVal('cloudExpiry');if(end<start)throw Error('El vencimiento no puede ser anterior al inicio.');await api('subscriptions','POST',{customer_id:selected(),starts_on:start,expires_on:end,price_usd:Number($('cloudPrice').value)});await customerDetails();await refreshExpiryWatch()});
 form('cloudPaymentForm',async()=>{await api('payments','POST',{customer_id:selected(),paid_on:dateVal('cloudPaidDate'),amount_usd:Number($('cloudAmount').value),method:$('cloudMethod').value.trim()||null,reference:$('cloudPaymentRef').value.trim()||null});$('cloudPaymentForm').reset();$('cloudPaidDate').value=today;await customerDetails()});
 $('cloudStart').value=today;$('cloudPaidDate').value=today;
 $('cloudLogin').onsubmit=async e=>{
@@ -595,6 +601,7 @@ $('cloudLogin').onsubmit=async e=>{
   session=await request('/auth/v1/token?grant_type=password','POST',{email,password});
   if(!session?.access_token||!session.user)throw Error('No se recibió una sesión válida.');
   adminMode=session.user.app_metadata?.sunset_role==='admin';
+  if(!adminMode){try{await request('/auth/v1/logout','POST')}catch(e){}session=null;throw Error('Este panel es de uso administrativo.');}
   const rememberFailed=!rememberLoginEmail(email);$('cloudLogin').reset();restoreRememberedEmail();$('rememberEmailStatus').textContent=rememberFailed?'No se pudo guardar o borrar el correo en este navegador.':'';$('cloudLogin').classList.add('hide');
   $('cloudAdmin').classList.toggle('hide',!adminMode);
   status('cloudNotice',adminMode?'Sesión de administrador iniciada. Los datos de la nube son privados.':'Sesión de cliente iniciada.');
@@ -602,15 +609,14 @@ $('cloudLogin').onsubmit=async e=>{
   view(adminMode?'admin':'client');
   requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'instant'}));
   if(adminMode){try{await loadCustomers()}catch(e){status('cloudCustomerStatus',errorMessage(e))}}
-  else await showClient();
- }catch(err){if(session?.access_token&&session.user){if(adminMode)syncStatus(errorMessage(err));else status('clientStatus',errorMessage(err))}else status('cloudNotice',errorMessage(err));}finally{btn.disabled=false}
+ }catch(err){if(session?.access_token&&session.user){syncStatus(errorMessage(err))}else status('cloudNotice',errorMessage(err));}finally{btn.disabled=false}
 };
 $('cloudLogout').onclick=async()=>{
  if(dirty&&auto&&!busy){clearTimeout(timer);await flush()}
  if(dirty&&!confirm('Hay cambios sin confirmar en la nube. Permanecerán en este navegador. ¿Cerrar sesión?'))return;
  signingOut=true;view(null);auto=false;dirty=false;clearTimeout(timer);setBusy(true);
  try{if(session)await request('/auth/v1/logout','POST')}catch(e){}finally{
- session=null;adminMode=false;signingOut=false;revision=null;customers=[];clearClient();
+ session=null;adminMode=false;signingOut=false;revision=null;customers=[];$('expiryList').replaceChildren();
  $('cloudCustomerDetails').replaceChildren();$('cloudCustomerSelect').replaceChildren(new Option('Seleccionar',''));
  syncStatus();$('cloudAdmin').classList.add('hide');$('cloudLogin').classList.remove('hide');
  view(null);status('cloudNotice','Sesión cerrada. Inicia sesión para acceder a tu cuenta.');setBusy(false)}
